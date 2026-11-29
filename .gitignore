@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Build / tooling artifacts
+__pycache__/
+*.pyc
+
+# Environment and secrets — never commit
+.env
+.env.*
+*.local
+
+# Command Code session tooling
+.commandcode/
+
+# Generated exports (PDFs are force-added deliberately)
+exports/

@@ -1,0 +1,85 @@
+---
+id: PEOPLEOS-SDF-baseline-setup-record
+title: Baseline Setup Record — PeopleOS
+type: template
+status: draft
+version: 1.0.0
+owner: engineering-lead
+profiles: [solo, team]
+dpp_inputs: [technology-stack, architecture-overview, working-agreements]
+feeds: [build-record, change-description]
+---
+
+# Baseline Setup Record — PeopleOS
+
+> Filled for this repository. The engineering baseline for the PeopleOS build. Technology choices are restated only as they are adopted; the source of truth for *why* is the DPP [Technology Stack](https://github.com/hyousaa/peopleos-dpp/blob/main/05-architecture/technology-stack.md).
+
+## 1. Repository and structure
+
+| Decision | Choice | Reason |
+|---|---|---|
+| Repository layout | One repository for backend and frontend | Modular monolith (ADR-0001); split adds no value for a solo build |
+| Top-level structure | `backend/` (cmd, internal/platform, internal/modules, migrations, tests), `frontend/` (src/app, features, components, api) | Mirrors the DPP Component Design module map |
+| Branching | Trunk-based: short-lived branches, squash to `main` | Git Workflow standard; solo review |
+| DPP documents | Separate repo [hyousaa/peopleos-dpp](https://github.com/hyousaa/peopleos-dpp), pinned by commit in the Intake Manifest | SDF rule: reference, do not copy |
+
+## 2. Standards adopted
+
+| Standard | Adopted as is / adapted | Deviations |
+|---|---|---|
+| [Coding conventions](../coding-conventions.md) | Adopted as is | — |
+| [Git workflow](../git-workflow.md) | Adopted as is; trunk-based with squash | — |
+| [Review standard](../review-standard.md) | Adapted for solo: delayed self-review + merge-ready checklist | No second reviewer (RISK-07) |
+| [Configuration management](../configuration-management.md) | Adopted as is; lockfiles pinned | — |
+| [Engineering security](../engineering-security.md) | Adopted as is | — |
+| [Engineering documentation](../engineering-documentation.md) | Adopted as is | — |
+
+## 3. Development environment
+
+Prerequisites: Go 1.22+, Node 20+, Docker + Docker Compose, `golangci-lint`, `psql` client.
+
+Steps from a clean machine:
+
+1. `git clone` the repository; checkout the pinned baseline revision.
+2. `docker compose up -d db` — PostgreSQL 16 on `localhost:5432`.
+3. `cd backend && go mod download && make migrate-up` — forward-only migrations.
+4. `cd frontend && npm ci`.
+5. `make test` (backend unit + integration) and `npm run test` (frontend) must pass.
+6. `docker compose up` runs the full stack; open `http://localhost:8080`.
+
+This matches the DPP Environment Strategy for the development environment (the only non-demo environment).
+
+## 4. Configuration and secrets
+
+Configuration is supplied per environment via environment variables (`.env` for local, never committed). Secrets — database password, session signing key — live only in the host environment or the secret store, never in the repository. `.env` and `*.local` are gitignored. This operationalises SR-004.
+
+## 5. Dependencies
+
+Declared in `go.mod`/`go.sum` and `package-lock.json`; all pinned. An upgrade is its own change with a test run (DPP Technology Stack §7), never incidental to a feature.
+
+## 6. Build definition
+
+From a clean state: `make build` produces a static Go binary and a Vite production bundle; `docker build` produces the release image. Images are tagged with the git short SHA. Nothing unpinned (`latest`) is permitted (DPP Technology Stack §7).
+
+## 7. Automated checks
+
+| Check | Runs when | Supports Done item |
+|---|---|---|
+| Build (`make build`) | Every change | Definition of Done: builds clean |
+| Unit tests (`go test ./...`, `npm run test`) | Every change | Business rules implemented and tested |
+| Integration tests with PostgreSQL | Every change | Repositories and transactions |
+| Tenant isolation suite (WI-014) | Every change | MET-03, NFR-003 |
+| Static analysis (`golangci-lint`, `eslint`) | Every change | Code quality bar |
+| Secrets and dependency scan | Every change | SR-004, SR-008 |
+
+## 8. Verification
+
+- [ ] A person who did not set up the baseline built it and ran every check using only this record.
+
+> Solo project: the verification is a scripted clean-machine rebuild run by the author against this record, recorded in the Build Record. A second person is not available (RISK-07), and this is stated rather than pretended.
+
+## Completion Criteria
+
+- [x] Every section is filled.
+- [x] The section 8 verification method is stated, including the solo constraint.
+- [x] Checks are mapped to the Definition of Done.
