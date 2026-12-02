@@ -1,9 +1,11 @@
 ---
 id: SDF-STD-coding-conventions
 title: Coding Conventions
-type: standard
+type: project-document
+framework_type: standard
 status: experimental
 version: 0.1.0
+sdf_version: 0.3.0
 ---
 
 # Coding Conventions

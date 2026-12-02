@@ -1,9 +1,11 @@
 ---
 id: SDF-CHK-merge-ready
 title: Merge-Ready Checklist
-type: checklist
+type: project-document
+framework_type: checklist
 status: experimental
 version: 0.1.0
+sdf_version: 0.3.0
 ---
 
 # Merge-Ready Checklist

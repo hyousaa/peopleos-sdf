@@ -1,13 +1,15 @@
 ---
 id: PEOPLEOS-SDF-implementation-plan
 title: Implementation Plan — PeopleOS R1
-type: template
+type: project-document
+framework_type: template
 status: draft
 version: 1.0.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [user-stories, architecture-overview]
 feeds: [change-description, build-record]
+sdf_version: 0.3.0
 ---
 
 # Implementation Plan — PeopleOS R1
@@ -15,6 +17,8 @@ feeds: [change-description, build-record]
 > Filled for this repository. Breaks R1 into work items (`WI-`), each citing the DPP items it implements. DPP identifiers come from the pinned commit in the [Intake Manifest](01-engineering-intake-manifest.md); they are never redefined here.
 
 ## 1. Work items
+
+> **Status column:** real progress. Every item starts `planned` and moves to `in-progress`, `in-review` and `integrated` as its change is merged. Only WI-001 – WI-004 and WI-014 may start now ([Readiness Review](02-engineering-readiness-review.md) §4).
 
 | ID | Title | Type | Implements (DPP IDs) | Depends on | Status |
 |---|---|---|---|---|---|

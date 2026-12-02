@@ -23,26 +23,25 @@ Engineering builds from an immutable DPP reference:
 | # | Document | SDF activity | What it does |
 |---|---|---|---|
 | 1 | [Engineering Intake Manifest](01-engineering-intake-manifest.md) | Intake | Pins the DPP commit and registers every consumed document; lists gaps as `EQ-` |
-| 2 | [Engineering Readiness Review](02-engineering-readiness-review.md) | Intake | Go / no-go against the DPP entry criteria; carries conditions |
+| 2 | [Engineering Readiness Review](02-engineering-readiness-review.md) | Intake | Go / no-go against the DPP entry criteria. Foundation-only go, matching the DPP gate; the rest waits for the DPP review after M3 |
 | 3 | [Implementation Plan](03-implementation-plan.md) | Intake, Implement | 17 work items (`WI-`) mapped to DPP IDs; 84 acceptance criteria coverage check |
 | 4 | [Engineering Query Log](04-engineering-query-log.md) | All | Questions, conflicts and gaps sent to DPP owners (`EQ-`) |
 | 5 | [Baseline Setup Record](05-baseline-setup-record.md) | Baseline | Repository, standards, environment, configuration, build and checks |
-| 6 | [Change Description — WI-008](06-change-description-wi-008.md) | Implement, Review | A traceable change body for the approval-integrity work |
-| 7 | [Build Record — BLD-001](07-build-record.md) | Build | Reproducible build facts |
-| 8 | [QE Handoff Package](08-qe-handoff-package.md) | Handoff | Scope, evidence and known issues for quality engineering |
+| — | Change Descriptions | Implement, Review | One per change, as the pull request description in the code repository |
+| — | Build Record, QE Handoff Package | Build, Handoff | Created from the SDF templates when a real build exists. An *illustrative* sample is in [`illustrative/`](illustrative/) |
 
 `coding-conventions.md`, `git-workflow.md`, `review-standard.md`, `configuration-management.md`, `engineering-security.md`, `engineering-documentation.md` and the `checklists/` are the SDF standards adopted as-is by the [Baseline Setup Record](05-baseline-setup-record.md).
 
-## Follow one thread
+## Follow one thread (illustrative)
 
-The chain from a DPP requirement to a QE handoff:
+The chain from a DPP requirement to a QE handoff, shown with the illustrative samples:
 
 1. **DPP requirement** — FR-005 workflow management, US-016 approve a request, AC-016.5 concurrent double decision (in the [DPP](https://github.com/hyousaa/peopleos-dpp)).
 2. **Pinned** — commit `ad2544d` in the [Intake Manifest](01-engineering-intake-manifest.md).
 3. **Work item** — WI-008 in the [Implementation Plan](03-implementation-plan.md) implements FR-005, US-016, AC-016.5, BR-022, NFR-006, ADR-0004.
-4. **Change** — [Change Description WI-008](06-change-description-wi-008.md) shows how it was built and verified (the concurrency harness supports TS-010).
-5. **Build** — [BLD-001](07-build-record.md).
-6. **Handoff** — [QE Handoff Package](08-qe-handoff-package.md) lists AC-016.5 as integrated so QE can run TS-010.
+4. **Change** — [Change Description WI-008](illustrative/06-change-description-wi-008.md) shows how it was built and verified (the concurrency harness supports TS-010).
+5. **Build** — [BLD-001](illustrative/07-build-record.md).
+6. **Handoff** — [QE Handoff Package](illustrative/08-qe-handoff-package.md) lists AC-016.5 as integrated so QE can run TS-010.
 
 ## Verify
 
@@ -64,9 +63,17 @@ python3 scripts/export-pdf --root /path/to/peopleos-sdf --out /path/to/peopleos-
 
 `exports/` is gitignored; the PDF is force-added deliberately, matching the framework convention.
 
+## Status: a real build
+
+PeopleOS is being built as code in a **separate repository** (`peopleos`). These documents record the engineering process; they do not contain the code.
+
+- The Implementation Plan statuses are real: everything is `planned` until a change is merged.
+- Per the DPP gate, only Foundation work (WI-001 – WI-004, WI-014) may start. The rest waits for a new DPP gate decision after M3 (EQ-005).
+- Each pull request in the code repository carries its `WI-` and DPP IDs, following the Change Description template.
+- The Build Record and QE Handoff Package are created when a real build exists. [`illustrative/`](illustrative/) holds samples with invented build facts, kept to show what the documents look like; they are not a claim that anything was built.
+
 ## Limits, stated honestly
 
-- **Illustrative engineering content.** This is a companion planning artifact, not a lived delivery. Build facts, dates and revisions in the Build Record and Handoff are representative, not a claim that the described build was run.
 - **Solo review.** SDF's review standard is adapted for one developer; there is no independent reviewer (RISK-07). The [Baseline Setup Record](05-baseline-setup-record.md) §8 records this rather than pretending a second person verified the baseline.
 - **No production system.** R1 is a demonstration release; [DPP Environment Strategy](https://github.com/hyousaa/peopleos-dpp/blob/main/09-release-ops/environment-strategy.md) states plainly that no production environment exists.
 - **No compliance certification.** Audit logging is not compliance; see the DPP [Compliance Assessment](https://github.com/hyousaa/peopleos-dpp/blob/main/08-security/compliance-assessment.md).

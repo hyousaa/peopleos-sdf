@@ -1,13 +1,15 @@
 ---
 id: PEOPLEOS-SDF-intake-manifest
 title: Engineering Intake Manifest — PeopleOS R1
-type: template
+type: project-document
+framework_type: template
 status: draft
 version: 1.0.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [prd, planning-readiness-review]
 feeds: [engineering-readiness-review, implementation-plan]
+sdf_version: 0.3.0
 ---
 
 # Engineering Intake Manifest — PeopleOS R1
@@ -41,30 +43,32 @@ All eight functional requirements are in scope for MVP because the demo journey 
 | Non-Functional Requirements | approved | 1.0.0 | Required | Yes | NFR-001 – NFR-012 |
 | Architecture Overview and ADRs | approved | 1.0.0 | Required | Yes | ADR-0001 – ADR-0005 |
 | Technology Stack | approved | 1.0.0 | Required | Yes | Go, Gin, pgx, PostgreSQL 16, React, TypeScript, Vite |
-| Working Agreements | draft | 0.1.0 | Required | Yes | Definition of Ready/Done used by the checks |
+| Working Agreements | draft | 0.1.0 | Required | Yes | Definition of Ready/Done used by the checks; consumed as draft (EQ-004) |
 | Test Strategy | approved | 1.0.0 | Required | Yes | Unit and integration levels are developer-owned |
-| Planning Readiness Review | in-review | 1.0.0 | Required | Yes | Decision: conditional go (items 3.3, 6.4 open) |
+| Planning Readiness Review | in-review | 1.0.0 | Required | Yes | Decision: conditional go (items 3.3, 6.4 open); consumed as draft (EQ-004) |
 | Business Rules | approved | 1.0.0 | Required | Yes | BR-001 – BR-031 |
 | Data Model | approved | 1.0.0 | Required | Yes | All MVP entities |
 | API Specification | approved | 1.0.0 | Required (API exists) | Yes | API-001 – API-020 |
-| UI Design, Prototype, Design System, Accessibility | draft | 1.0.0 | Required (UI) | Yes | S-05, S-06, S-07; UF-01 – UF-06 |
+| UI Design, Prototype, Design System, Accessibility | draft | 1.0.0 | Required (UI) | Yes | S-05, S-06, S-07; UF-01 – UF-06; consumed as draft (EQ-004) |
 | Security Requirements, Access Control Matrix, Auth | approved | 1.0.0 | Required | Yes | SR-001 – SR-008; EX-01, EX-02 |
-| Privacy Requirements, Data Classification | draft / approved | 1.0.0 | Required (personal data) | Yes | PD-001 – PD-008; open legal questions |
-| Integration Specification | draft | 0.1.0 | Required (integrations exist) | Yes | INT-001 – INT-006; only INT-004 partial at MVP |
-| Event Tracking Plan, Observability Strategy | draft | 1.0.0 | Required | Yes | EVT-001 – EVT-012; MON-001 – MON-006 |
-| Environment Strategy, Infrastructure | draft | 1.0.0 | Recommended | Yes | Single demo environment; no production |
+| Privacy Requirements, Data Classification | draft / approved | 1.0.0 | Required (personal data) | Yes | PD-001 – PD-008; open legal questions; consumed as draft (EQ-004) |
+| Integration Specification | draft | 0.1.0 | Required (integrations exist) | Yes | INT-001 – INT-006; only INT-004 partial at MVP; consumed as draft (EQ-004) |
+| Event Tracking Plan, Observability Strategy | draft | 1.0.0 | Required | Yes | EVT-001 – EVT-012; MON-001 – MON-006; consumed as draft (EQ-004) |
+| Environment Strategy, Infrastructure | draft | 1.0.0 | Recommended | Yes | Single demo environment; no production; consumed as draft (EQ-004) |
 | Component Design | approved | 1.0.0 | Optional | Yes | Module layout |
-| Requirements Traceability Matrix | in-review | 1.0.0 | Recommended (required in enterprise) | Yes | Cross-checks coverage |
+| Requirements Traceability Matrix | in-review | 1.0.0 | Recommended (required in enterprise) | Yes | Cross-checks coverage; consumed as draft (EQ-004) |
 | Risk Register | approved | 1.0.0 | Recommended | Yes | RISK-01 – RISK-12 |
-| Release Plan | draft | 1.0.0 | Recommended | Yes | R1 at M8 |
+| Release Plan | draft | 1.0.0 | Recommended | Yes | R1 at M8; consumed as draft (EQ-004) |
 
 ## 4. Gaps
 
 | Gap | Document | Blocking? | EQ | Owner | Due |
 |---|---|---|---|---|---|
-| Wireframes for approval-critical screens are a draft inventory only (readiness item 3.3) | Wireframe Spec | No — UI work uses the state tables in UI Design | EQ-001 | UX Designer | 2026-12-10 |
-| Privacy obligations are open legal questions (readiness item 6.4) | Privacy Requirements | No for functional build; yes before any real data | EQ-002 | Product / Legal | Before first real deployment |
+| Wireframes for approval-critical screens are a draft inventory only (readiness item 3.3, a DPP blocking item) | Wireframe Spec | Yes for UI work on S-05/S-06/S-07 (WI-017); no for backend | EQ-001 | UX Designer | 2026-12-10 |
+| Privacy obligations are open legal questions (readiness item 6.4, a DPP blocking item) | Privacy Requirements | Engineering does not downgrade it: the DPP owners must answer or explicitly defer it (EQ-005) | EQ-002 | Product / Legal | Before first real deployment |
 | No production/HA environment; single demo host (NFR-002 non-claim) | Environment Strategy | No — R1 is a demonstration release | EQ-003 | Engineering Lead | Out of R1 scope |
+| Several consumed DPP documents are not `approved` (see register) | Listed in section 3 | Only for the work that depends on each | EQ-004 | Product Manager | 2026-12-10 |
+| DPP gate is a conditional go limited to Foundation work; the next DPP review is after M3 | Planning Readiness Review §8 | Yes, for work beyond Foundation | EQ-005 | Product Manager | After M3 |
 
 ## Completion Criteria
 
@@ -72,3 +76,4 @@ All eight functional requirements are in scope for MVP because the demo journey 
 - [x] Scope is listed as DPP IDs, with deferred items named (DEC-007, DEC-010).
 - [x] Every needed document is registered with its status and version.
 - [x] Every gap has an `EQ-`, an owner and a due date.
+- [x] Every consumed document that is not `approved` has an `EQ-` or a recorded condition.

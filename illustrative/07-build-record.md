@@ -1,27 +1,29 @@
 ---
 id: PEOPLEOS-SDF-build-record
 title: Build Record — BLD-001
-type: template
+type: project-document
+framework_type: template
 status: draft
 version: 1.0.0
 owner: build-owner
 profiles: [solo, team]
 dpp_inputs: [technology-stack]
 feeds: [qe-handoff-package]
+sdf_version: 0.3.0
 ---
 
 # Build Record — BLD-001
 
-> Filled for this repository. Illustrative build facts for the R1 release candidate. Values are representative of the baseline in the [Baseline Setup Record](05-baseline-setup-record.md); they are not a claim that a build has been run.
+> Filled for this repository. Illustrative build facts for the R1 release candidate. Values are representative of the baseline in the [Baseline Setup Record](../05-baseline-setup-record.md); they are not a claim that a build has been run.
 
 ## Build facts
 
 | Field | Value |
 |---|---|
 | ID | BLD-001 |
-| Date and builder | 2026-12-20 · Engineering Lead |
+| Date and builder | 2027-02-05 · Engineering Lead (illustrative; DPP plan has delivery at M8, week 10) |
 | Source revision | `main` at the tip after WI-001 – WI-017 integrated (short SHA recorded by CI) |
-| Scope | R1 work items WI-003 – WI-017 (see [Implementation Plan](03-implementation-plan.md)); DPP pin `ad2544d` |
+| Scope | R1 work items WI-001 – WI-017 (see [Implementation Plan](../03-implementation-plan.md)); DPP pin `ad2544d`; assumes the DPP review after M3 recorded a go (EQ-005) |
 | Build environment | Go 1.22, Node 20, PostgreSQL 16, Docker 27; Linux x86-64 |
 | Dependency state | `go.sum` and `package-lock.json` as committed at the source revision |
 | Configuration used | `staging` env-var set; no secrets recorded here |
@@ -29,7 +31,7 @@ feeds: [qe-handoff-package]
 
 ## How to reproduce
 
-Follow [Baseline Setup Record](05-baseline-setup-record.md) §3 then §6 at the recorded source revision:
+Follow [Baseline Setup Record](../05-baseline-setup-record.md) §3 then §6 at the recorded source revision:
 
 ```
 git checkout <source-revision>
@@ -43,11 +45,11 @@ docker build -t peopleos:<short-sha> .
 
 | Check | Result | Evidence |
 |---|---|---|
-| Clean build | Pass | CI log |
-| Developer tests (unit + integration) | Pass | CI log |
-| Tenant isolation suite (WI-014) | Pass — MET-03 100% | CI log |
-| Static analysis / style | Pass | CI log |
-| Secrets and dependency scan | Pass | CI log |
+| Clean build | Pass (illustrative) | CI log |
+| Developer tests (unit + integration) | Pass (illustrative) | CI log |
+| Tenant isolation suite (WI-014) | Pass — MET-03 100% (illustrative) | CI log |
+| Static analysis / style | Pass (illustrative) | CI log |
+| Secrets and dependency scan | Pass (illustrative) | CI log |
 
 ## Deviations from the baseline
 
