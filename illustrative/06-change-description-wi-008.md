@@ -1,13 +1,15 @@
 ---
 id: PEOPLEOS-SDF-change-wi-008
 title: Change Description — WI-008
-type: template
+type: project-document
+framework_type: template
 status: draft
 version: 1.0.0
 owner: developer
 profiles: [solo, team]
 dpp_inputs: [user-stories]
 feeds: [build-record]
+sdf_version: 0.3.0
 ---
 
 # Change Description — WI-008: Request submission and ordered approval with decision integrity

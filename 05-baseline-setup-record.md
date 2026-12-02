@@ -1,13 +1,15 @@
 ---
 id: PEOPLEOS-SDF-baseline-setup-record
 title: Baseline Setup Record — PeopleOS
-type: template
+type: project-document
+framework_type: template
 status: draft
 version: 1.0.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [technology-stack, architecture-overview, working-agreements]
 feeds: [build-record, change-description]
+sdf_version: 0.3.0
 ---
 
 # Baseline Setup Record — PeopleOS
@@ -25,14 +27,19 @@ feeds: [build-record, change-description]
 
 ## 2. Standards adopted
 
+| SDF source | Value |
+|---|---|
+| SDF repository | https://github.com/RakhaYandra/sdf |
+| SDF version or commit adopted | 0.3.0 (commit `698c99d`) |
+
 | Standard | Adopted as is / adapted | Deviations |
 |---|---|---|
-| [Coding conventions](../coding-conventions.md) | Adopted as is | — |
-| [Git workflow](../git-workflow.md) | Adopted as is; trunk-based with squash | — |
-| [Review standard](../review-standard.md) | Adapted for solo: delayed self-review + merge-ready checklist | No second reviewer (RISK-07) |
-| [Configuration management](../configuration-management.md) | Adopted as is; lockfiles pinned | — |
-| [Engineering security](../engineering-security.md) | Adopted as is | — |
-| [Engineering documentation](../engineering-documentation.md) | Adopted as is | — |
+| [Coding conventions](coding-conventions.md) | Adopted as is | — |
+| [Git workflow](git-workflow.md) | Adopted as is; trunk-based with squash | — |
+| [Review standard](review-standard.md) | Adapted for solo: delayed self-review + merge-ready checklist | No second reviewer (RISK-07) |
+| [Configuration management](configuration-management.md) | Adopted as is; lockfiles pinned | — |
+| [Engineering security](engineering-security.md) | Adopted as is | — |
+| [Engineering documentation](engineering-documentation.md) | Adopted as is | — |
 
 ## 3. Development environment
 
@@ -43,7 +50,7 @@ Steps from a clean machine:
 1. `git clone` the repository; checkout the pinned baseline revision.
 2. `docker compose up -d db` — PostgreSQL 16 on `localhost:5432`.
 3. `cd backend && go mod download && make migrate-up` — forward-only migrations.
-4. `cd frontend && npm ci`.
+4. `cd frontend && npm ci` (applies from the first UI work item; until then the repository has no `frontend/` folder).
 5. `make test` (backend unit + integration) and `npm run test` (frontend) must pass.
 6. `docker compose up` runs the full stack; open `http://localhost:8080`.
 
@@ -83,3 +90,4 @@ From a clean state: `make build` produces a static Go binary and a Vite producti
 - [x] Every section is filled.
 - [x] The section 8 verification method is stated, including the solo constraint.
 - [x] Checks are mapped to the Definition of Done.
+- [x] The SDF version or commit adopted is recorded.

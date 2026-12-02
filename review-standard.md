@@ -1,9 +1,11 @@
 ---
 id: SDF-STD-review-standard
 title: Review Standard
-type: standard
+type: project-document
+framework_type: standard
 status: experimental
 version: 0.1.0
+sdf_version: 0.3.0
 ---
 
 # Review Standard
@@ -14,7 +16,7 @@ version: 0.1.0
 
 ## Review Gate
 
-A change merges only when: its [change description](change-description.md) is complete, automated checks pass, required reviewers approve, and blocking comments are resolved.
+A change merges only when: its [change description](illustrative/06-change-description-wi-008.md) is complete, automated checks pass, required reviewers approve, and blocking comments are resolved.
 
 ## What a Reviewer Checks
 

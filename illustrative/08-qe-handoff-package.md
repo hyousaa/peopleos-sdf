@@ -1,13 +1,15 @@
 ---
 id: PEOPLEOS-SDF-qe-handoff
 title: QE Handoff Package — BLD-001
-type: template
+type: project-document
+framework_type: template
 status: draft
 version: 1.0.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [test-strategy]
 feeds: []
+sdf_version: 0.3.0
 ---
 
 # QE Handoff Package — BLD-001
@@ -16,7 +18,7 @@ feeds: []
 
 ## 1. Identity
 
-Build: [BLD-001](07-build-record.md) · Source revision: per Build Record · DPP pin: `ad2544d` (see [Intake Manifest](01-engineering-intake-manifest.md))
+Build: [BLD-001](07-build-record.md) · Source revision: per Build Record · DPP pin: `ad2544d` (see [Intake Manifest](../01-engineering-intake-manifest.md))
 
 ## 2. Scope and status
 
@@ -137,14 +139,14 @@ Use the `staging` configuration. Seed data: three tenants, 10k employees, depart
 
 ## 7. Open queries
 
-EQ-001 (wireframe fidelity) and EQ-002 (privacy law) are open; owners and dates in the [Query Log](04-engineering-query-log.md). Neither blocks functional testing in R1.
+EQ-001 (wireframe fidelity), EQ-002 (privacy law), EQ-004 (draft DPP inputs) and EQ-005 (DPP gate beyond Foundation, assumed answered for this illustrative build) are listed; owners and dates in the [Query Log](../04-engineering-query-log.md). Neither blocks functional testing in R1.
 
 ## 8. Handoff decision
 
 | | |
 |---|---|
 | Criteria met | All eight [handoff criteria](https://github.com/RakhaYandra/sdf/blob/main/docs/04-dpp-integration.md#8-sdf-to-qe-handoff-criteria), with the exceptions in §4 |
-| Exceptions, accepted by, risk | MON-004 and SR-006 are platform-level and not in BLD-001 (EQ-003). Accepted by Engineering Lead 2026-12-20. Risk: low until an operations platform exists |
+| Exceptions, accepted by, risk | MON-004 and SR-006 are platform-level and not in BLD-001 (EQ-003). Accepted by Engineering Lead 2027-02-05 (illustrative). Risk: low until an operations platform exists |
 | Accepted by (QE Lead) / date | Pending QE acceptance (illustrative) |
 
 ## Completion Criteria

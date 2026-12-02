@@ -1,13 +1,15 @@
 ---
 id: PEOPLEOS-SDF-query-log
 title: Engineering Query Log — PeopleOS R1
-type: template
+type: project-document
+framework_type: template
 status: draft
 version: 1.0.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [prd]
 feeds: [implementation-plan, engineering-intake-manifest]
+sdf_version: 0.3.0
 ---
 
 # Engineering Query Log — PeopleOS R1
@@ -21,6 +23,9 @@ feeds: [implementation-plan, engineering-intake-manifest]
 | EQ-001 | 2026-11-29 | Gap | Engineering Lead | S-05, S-06, S-07, UF-02, UF-03 | Wireframes are a draft inventory; what fidelity do the three approval-critical screens need before UI work (WI-017)? Blocks UI polish, not backend. | Build from the UI Design state tables (Engineering Lead, 2026-12-10) | open | — |
 | EQ-002 | 2026-11-29 | Clarification | Engineering Lead | PD-001 – PD-008 | Which data-protection law applies and what employee-data obligations follow? Affects retention and rights handling only; no real data in R1. | Treat all data as synthetic; no real personal data in R1 (Product, before real deployment) | open | — |
 | EQ-003 | 2026-11-29 | Gap | Engineering Lead | NFR-002, Environment Strategy | No production or HA environment exists. Does R1 require anything beyond a single demo host? Affects nothing in R1. | Single demo host is sufficient for the artifact (Engineering Lead, out of R1) | answered | Accepted as out of R1 scope; NFR-002 explicitly not claimed (DPP NFR §2) |
+| EQ-004 | 2026-11-29 | Gap | Engineering Lead | Working Agreements, Planning Readiness Review, UI Design, Privacy Requirements, Integration Specification, Event Tracking Plan, Observability Strategy, Environment Strategy, Requirements Traceability Matrix, Release Plan | These DPP documents are consumed while `draft` or `in-review`. Content may still change. | Use the content as written; any change arrives through the DPP and moves the pin (Product Manager, 2026-12-10) | open | — |
+| EQ-005 | 2026-11-29 | Change proposal | Engineering Lead | Planning Readiness Review §8, items 3.3 and 6.4 | The DPP gate is a conditional go for Foundation only, with items 3.3 and 6.4 blocking and the next review after M3. Engineering starts Foundation work only. Whether the remaining work may start after that review is a DPP decision. | Work beyond Foundation waits for the DPP review (Product Manager, after M3) | open | — |
+| EQ-006 | 2026-12-02 | Gap | Engineering Lead | Data Model §1, §4, §5; ADR-0003; ADR-0005; Authentication & Authorization | The Data Model specifies columns for four tables only. WI-002 had to choose columns for the rest, add composite tenant foreign keys for isolation in the schema, and defer month partitioning of `audit_logs`. Blocks nothing; affects WI-002 review. | Use the choices in the code repository's README §"Decisions made in WI-002"; DPP owners confirm or amend the Data Model (Architect, before WI-003 starts) | open | — |
 
 ## Completion Criteria
 

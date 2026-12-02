@@ -1,9 +1,11 @@
 ---
 id: SDF-CHK-qe-handoff
 title: QE Handoff Checklist
-type: checklist
+type: project-document
+framework_type: checklist
 status: experimental
 version: 0.1.0
+sdf_version: 0.3.0
 ---
 
 # QE Handoff Checklist
