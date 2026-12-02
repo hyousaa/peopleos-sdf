@@ -21,7 +21,7 @@ sdf_version: 0.3.0
 | Field | Value |
 |---|---|
 | DPP repository | [hyousaa/peopleos-dpp](https://github.com/hyousaa/peopleos-dpp) |
-| Tag or commit pinned | `ad2544d3ff27dfd1f4dcb780d0b58fc9d4bfe1da` |
+| Tag or commit pinned | `23a308772c1e51d4aa22f54a43d99c454c98427d` |
 | Date pinned | 2026-11-29 |
 | Project manifest used | `00-foundation/project-manifest.yaml` |
 | Profile (DPP) | enterprise |
@@ -72,7 +72,7 @@ All eight functional requirements are in scope for MVP because the demo journey 
 
 ## Completion Criteria
 
-- [x] The DPP source is pinned to an immutable reference (commit `ad2544d`).
+- [x] The DPP source is pinned to an immutable reference (commit `23a3087`).
 - [x] Scope is listed as DPP IDs, with deferred items named (DEC-007, DEC-010).
 - [x] Every needed document is registered with its status and version.
 - [x] Every gap has an `EQ-`, an owner and a due date.
