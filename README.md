@@ -14,7 +14,7 @@ Engineering builds from an immutable DPP reference:
 | | |
 |---|---|
 | DPP repository | [hyousaa/peopleos-dpp](https://github.com/hyousaa/peopleos-dpp) |
-| Pinned commit | `ad2544d3ff27dfd1f4dcb780d0b58fc9d4bfe1da` |
+| Pinned commit | `23a308772c1e51d4aa22f54a43d99c454c98427d` |
 | Release | R1 (MVP) — FR-001 – FR-008, NFR-001 – NFR-012 |
 | Deferred | SSO/SAML, SCIM by DEC-010; payroll/attendance/recruitment by DEC-007 |
 
@@ -37,7 +37,7 @@ Engineering builds from an immutable DPP reference:
 The chain from a DPP requirement to a QE handoff, shown with the illustrative samples:
 
 1. **DPP requirement** — FR-005 workflow management, US-016 approve a request, AC-016.5 concurrent double decision (in the [DPP](https://github.com/hyousaa/peopleos-dpp)).
-2. **Pinned** — commit `ad2544d` in the [Intake Manifest](01-engineering-intake-manifest.md).
+2. **Pinned** — commit `23a3087` in the [Intake Manifest](01-engineering-intake-manifest.md).
 3. **Work item** — WI-008 in the [Implementation Plan](03-implementation-plan.md) implements FR-005, US-016, AC-016.5, BR-022, NFR-006, ADR-0004.
 4. **Change** — [Change Description WI-008](illustrative/06-change-description-wi-008.md) shows how it was built and verified (the concurrency harness supports TS-010).
 5. **Build** — [BLD-001](illustrative/07-build-record.md).

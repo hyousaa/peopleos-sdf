@@ -28,7 +28,7 @@ sdf_version: 0.3.0
 | 6 | Design exists for in-scope UI work | Partial | UI Design S-05/S-06/S-07 with state tables; wireframes are a draft inventory (EQ-001) |
 | 7 | Security and privacy requirements exist where needed | Met | SR-001 – SR-008; PD-001 – PD-008; privacy questions open (EQ-002) |
 | 8 | Working Agreements define Ready and Done | Partial | Working Agreements §1–§5 are complete, but the document is `draft` (EQ-004) |
-| 9 | DPP version pinned in the Intake Manifest | Met | Commit `ad2544d` in the Intake Manifest §1 |
+| 9 | DPP version pinned in the Intake Manifest | Met | Commit `23a3087` in the Intake Manifest §1 |
 
 ## 2. Engineering risks
 
@@ -49,7 +49,8 @@ sdf_version: 0.3.0
 | Whether a separate HA environment is ever needed | EQ-003 | Nothing in R1 | Engineering Lead | Out of R1 scope |
 | Draft DPP documents consumed | EQ-004 | Work that depends on each | Product Manager | 2026-12-10 |
 | DPP gate beyond Foundation | EQ-005 | WI-005 – WI-013, WI-015 – WI-017 | Product Manager | After M3 |
-| Columns and mechanisms the Data Model leaves open | EQ-006 | Review of WI-002 | Architect | Before WI-003 starts |
+
+EQ-006 is closed: DPP commit `23a3087` specifies all 24 tables, records composite tenant keys and defers monthly audit partitioning. WI-003 is no longer held by it.
 
 ## 4. Decision
 
