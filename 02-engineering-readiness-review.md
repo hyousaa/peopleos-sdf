@@ -28,7 +28,7 @@ sdf_version: 0.3.0
 | 6 | Design exists for in-scope UI work | Met | UI Design S-05/S-06/S-07 state tables plus the Wireframe Spec layout inventory; high-fidelity wireframes deferred by DEC-014 |
 | 7 | Security and privacy requirements exist where needed | Met | SR-001 – SR-008; PD-001 – PD-008; privacy obligations deferred by DEC-015 until before any real deployment |
 | 8 | Working Agreements define Ready and Done | Partial | Working Agreements §1–§5 are complete, but the document is `draft` (EQ-004) |
-| 9 | DPP version pinned in the Intake Manifest | Met | Commit `61993e2` in the Intake Manifest §1 |
+| 9 | DPP version pinned in the Intake Manifest | Met | Commit `94cef13` in the Intake Manifest §1 |
 
 ## 2. Engineering risks
 
@@ -50,7 +50,7 @@ sdf_version: 0.3.0
 | Draft DPP documents consumed | EQ-004 | Consumed as written; changes move the pin via the DPP | Open — ongoing |
 | DPP gate beyond Foundation | EQ-005 | Resolved by DEC-013; review at M3 exit, target 2026-12-29 | 2026-12-07 |
 
-EQ-006 is closed: DPP commit `23a3087` specifies all 24 tables, records composite tenant keys and defers monthly audit partitioning. WI-003 is no longer held by it. The DPP pin has since moved to `61993e2` for DEC-013 – DEC-015.
+EQ-006 is closed: DPP commit `23a3087` specifies all 24 tables, records composite tenant keys and defers monthly audit partitioning. WI-003 is no longer held by it. The DPP pin has since moved to `94cef13` for DEC-013 – DEC-015.
 
 ## 4. Decision
 
@@ -59,7 +59,7 @@ EQ-006 is closed: DPP commit `23a3087` specifies all 24 tables, records composit
 | **Outcome** | Go — Foundation now, the rest at the dated M3-exit review |
 | **Work that may start** | WI-001 – WI-004 and WI-014 (repository and schema baseline, authentication, RBAC and tenant context, tenant isolation suite), matching the DPP gate "build may start on Foundation (auth, tenant, RBAC)" |
 | **Work that waits, and for what** | WI-005 – WI-013 and WI-015 – WI-017 wait for the DPP review dated at M3 exit, target 2026-12-29 (DEC-013). Their design inputs are no longer blocked: EQ-001 is closed by DEC-014 |
-| **Conditions** | The DPP gate blocking items are closed on the DPP side: DEC-014 (wireframes) and DEC-015 (privacy). The DPP pin moved to `61993e2`. EQ-004 remains open as ongoing tracking of draft inputs, and does not block any work item on its own |
+| **Conditions** | The DPP gate blocking items are closed on the DPP side: DEC-014 (wireframes) and DEC-015 (privacy). The DPP pin moved to `94cef13`. EQ-004 remains open as ongoing tracking of draft inputs, and does not block any work item on its own |
 | **Decided by / date** | Engineering Lead · 2026-12-07 (re-review after the DPP decision) |
 
 > The remaining work starts only after the DPP review at M3 exit records its outcome. When it does, this review is repeated in light form and the date and outcome are added here.

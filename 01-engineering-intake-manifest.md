@@ -4,7 +4,7 @@ title: Engineering Intake Manifest — PeopleOS R1
 type: project-document
 framework_type: template
 status: draft
-version: 1.2.0
+version: 1.3.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [prd, planning-readiness-review]
@@ -21,9 +21,9 @@ sdf_version: 0.3.0
 | Field | Value |
 |---|---|
 | DPP repository | [hyousaa/peopleos-dpp](https://github.com/hyousaa/peopleos-dpp) |
-| Tag or commit pinned | `61993e2177946feea2600168f0606c979fea49d3` |
+| Tag or commit pinned | `94cef134cffb71fb24f2d288068707aa8bc33595` |
 | Date pinned | 2026-12-07 |
-| Pin change | Moved from `23a3087` to `61993e2` to consume DEC-013 (dated M3-exit gate review), DEC-014 (wireframe build reference) and DEC-015 (privacy deferral) |
+| Pin change | `23a3087` → `61993e2` for DEC-013 (dated M3-exit gate review), DEC-014 (wireframe build reference) and DEC-015 (privacy deferral); `61993e2` → `94cef13` for the dated open questions and the closed readiness criterion |
 | Project manifest used | `00-foundation/project-manifest.yaml` |
 | Profile (DPP) | enterprise |
 
@@ -73,7 +73,7 @@ All eight functional requirements are in scope for MVP because the demo journey 
 
 ## Completion Criteria
 
-- [x] The DPP source is pinned to an immutable reference (commit `61993e2`).
+- [x] The DPP source is pinned to an immutable reference (commit `94cef13`).
 - [x] Scope is listed as DPP IDs, with deferred items named (DEC-007, DEC-010).
 - [x] Every needed document is registered with its status and version.
 - [x] Every gap has an `EQ-`, an owner and a due date.
