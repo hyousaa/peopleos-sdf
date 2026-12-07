@@ -24,7 +24,7 @@ sdf_version: 0.3.0
 | 2 | Every Must FR has stories; every story has AC | Met | FR-001 – FR-008 → US-001 – US-031; AC-001.1 – AC-031.2 |
 | 3 | In-scope NFRs have measurable targets | Met | NFR-001 – NFR-012, each with a target and verification |
 | 4 | Architecture decisions recorded; stack covers first work items | Met | ADR-0001 – ADR-0005; Technology Stack §1–§5 |
-| 5 | Contracts exist for in-scope behaviour that uses them | Met | API-001 – API-020; Data Model; INT-001 – INT-006 registered |
+| 5 | Contracts exist for in-scope behaviour that uses them | Met | API-001 – API-037; Data Model; INT-001 – INT-006 registered |
 | 6 | Design exists for in-scope UI work | Met | UI Design S-05/S-06/S-07 state tables plus the Wireframe Spec layout inventory; high-fidelity wireframes deferred by DEC-014 |
 | 7 | Security and privacy requirements exist where needed | Met | SR-001 – SR-008; PD-001 – PD-008; privacy obligations deferred by DEC-015 until before any real deployment |
 | 8 | Working Agreements define Ready and Done | Partial | Working Agreements §1–§5 are complete, but the document is `draft` (EQ-004) |
