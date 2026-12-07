@@ -23,7 +23,7 @@ sdf_version: 0.3.0
 | ID | BLD-001 |
 | Date and builder | 2027-02-05 · Engineering Lead (illustrative; DPP plan has delivery at M8, week 10) |
 | Source revision | `main` at the tip after WI-001 – WI-017 integrated (short SHA recorded by CI) |
-| Scope | R1 work items WI-001 – WI-017 (see [Implementation Plan](../03-implementation-plan.md)); DPP pin `23a3087`; assumes the DPP review after M3 recorded a go (EQ-005) |
+| Scope | R1 work items WI-001 – WI-017 (see [Implementation Plan](../03-implementation-plan.md)); DPP pin `23a3087` at the time of this sample; the live pin is in the Intake Manifest; assumes the DPP review after M3 recorded a go (EQ-005) |
 | Build environment | Go 1.22, Node 20, PostgreSQL 16, Docker 27; Linux x86-64 |
 | Dependency state | `go.sum` and `package-lock.json` as committed at the source revision |
 | Configuration used | `staging` env-var set; no secrets recorded here |

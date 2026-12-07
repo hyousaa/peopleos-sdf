@@ -34,10 +34,10 @@ Engineering builds from an immutable DPP reference:
 
 ## Follow one thread (illustrative)
 
-The chain from a DPP requirement to a QE handoff, shown with the illustrative samples:
+The chain from a DPP requirement to a QE handoff, shown with the illustrative samples. The sample documents were written against an earlier DPP pin than the one above; they are illustrative only, and the live pin is the Intake Manifest.
 
 1. **DPP requirement** — FR-005 workflow management, US-016 approve a request, AC-016.5 concurrent double decision (in the [DPP](https://github.com/hyousaa/peopleos-dpp)).
-2. **Pinned** — commit `23a3087` in the [Intake Manifest](01-engineering-intake-manifest.md).
+2. **Pinned** — commit `61993e2` in the [Intake Manifest](01-engineering-intake-manifest.md).
 3. **Work item** — WI-008 in the [Implementation Plan](03-implementation-plan.md) implements FR-005, US-016, AC-016.5, BR-022, NFR-006, ADR-0004.
 4. **Change** — [Change Description WI-008](illustrative/06-change-description-wi-008.md) shows how it was built and verified (the concurrency harness supports TS-010).
 5. **Build** — [BLD-001](illustrative/07-build-record.md).
@@ -45,13 +45,17 @@ The chain from a DPP requirement to a QE handoff, shown with the illustrative sa
 
 ## Verify
 
-SDF ships `sdf-check`. From a checkout of the SDF framework, in project mode, pointing at both this folder and the pinned DPP:
+SDF ships `sdf-check` (Python 3.8+, standard library only). Clone the framework at the adopted commit, then run it in project mode against this folder and the pinned DPP:
 
 ```
-python3 scripts/sdf-check --project /path/to/peopleos-sdf --dpp /path/to/peopleos-dpp
+git clone https://github.com/RakhaYandra/sdf.git ~/Projects/sdf
+cd ~/Projects/sdf && git checkout b95c318
+python3 scripts/sdf-check --project ../peopleOS/peopleos-sdf --dpp ../peopleOS/peopleos-dpp
 ```
 
-Expected: `0 error(s), 0 warning(s)`. Project mode checks that every `WI-`/`EQ-`/`BLD-` is defined once and referenced consistently, every Feature work item cites a DPP story, every in-scope Must acceptance criterion has a work item, and every cited DPP identifier exists in the pinned DPP.
+Expected: `sdf-check: project mode, 5 identifier documents and 20 documents link-checked` then `0 error(s), 0 warning(s)`. Verified from a clean clone on 2026-12-07.
+
+Project mode checks that every `WI-`/`EQ-`/`BLD-` is defined once and referenced consistently, every Feature work item cites a DPP story, every in-scope Must acceptance criterion has a work item, and every cited DPP identifier exists in the pinned DPP.
 
 ## Combined PDF
 

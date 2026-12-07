@@ -4,7 +4,7 @@ title: Engineering Intake Manifest — PeopleOS R1
 type: project-document
 framework_type: template
 status: draft
-version: 1.1.0
+version: 1.2.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [prd, planning-readiness-review]
@@ -49,10 +49,10 @@ All eight functional requirements are in scope for MVP because the demo journey 
 | Planning Readiness Review | in-review | 1.1.0 | Required | Yes | Decision: go for Foundation, next review dated at M3 exit, 2026-12-29 (DEC-013); items 3.3 and 6.4 closed by DEC-014 and DEC-015. Consumed as draft (EQ-004) |
 | Business Rules | approved | 1.0.0 | Required | Yes | BR-001 – BR-031 |
 | Data Model | approved | 1.0.0 | Required | Yes | All MVP entities |
-| API Specification | approved | 1.0.0 | Required (API exists) | Yes | API-001 – API-020 |
+| API Specification | approved | 1.0.0 | Required (API exists) | Yes | API-001 – API-037 (administrative endpoints added by DEC-012) |
 | UI Design, Prototype, Design System, Accessibility | draft | 1.0.0 | Required (UI) | Yes | S-05, S-06, S-07; UF-01 – UF-06; consumed as draft (EQ-004) |
 | Security Requirements, Access Control Matrix, Auth | approved | 1.0.0 | Required | Yes | SR-001 – SR-008; EX-01, EX-02 |
-| Privacy Requirements, Data Classification | draft / approved | 1.0.0 | Required (personal data) | Yes | PD-001 – PD-008; open legal questions; consumed as draft (EQ-004) |
+| Privacy Requirements, Data Classification | draft / approved | 1.0.0 | Required (personal data) | Yes | PD-001 – PD-008; legal questions deferred until before any real deployment by DEC-015; consumed as draft (EQ-004) |
 | Integration Specification | draft | 0.1.0 | Required (integrations exist) | Yes | INT-001 – INT-006; only INT-004 partial at MVP; consumed as draft (EQ-004) |
 | Event Tracking Plan, Observability Strategy | draft | 1.0.0 | Required | Yes | EVT-001 – EVT-012; MON-001 – MON-006; consumed as draft (EQ-004) |
 | Environment Strategy, Infrastructure | draft | 1.0.0 | Recommended | Yes | Single demo environment; no production; consumed as draft (EQ-004) |

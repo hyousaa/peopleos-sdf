@@ -18,7 +18,7 @@ sdf_version: 0.3.0
 
 ## 1. Identity
 
-Build: [BLD-001](07-build-record.md) · Source revision: per Build Record · DPP pin: `23a3087` (see [Intake Manifest](../01-engineering-intake-manifest.md))
+Build: [BLD-001](07-build-record.md) · Source revision: per Build Record · DPP pin: `23a3087` at the time of this sample (live pin in the [Intake Manifest](../01-engineering-intake-manifest.md))
 
 ## 2. Scope and status
 
