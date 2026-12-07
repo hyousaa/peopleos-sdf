@@ -20,6 +20,8 @@ sdf_version: 0.3.0
 
 > **Status column:** real progress. Every item starts `planned` and moves to `in-progress`, `in-review` and `integrated` as its change is merged. Only WI-001 – WI-004 and WI-014 may start now ([Readiness Review](02-engineering-readiness-review.md) §4).
 
+> **Repository layout (ADR-0006):** WI-001 covers creating `peopleos-be` (renamed from `peopleos`) and the empty `peopleos-fe` repository; the Foundation code lives only in `peopleos-be`. WI-017 is the first work item that writes code in `peopleos-fe`.
+
 | ID | Title | Type | Implements (DPP IDs) | Depends on | Status |
 |---|---|---|---|---|---|
 | WI-001 | Repository, build and automated checks baseline | Enabling | SR-008, Working Agreements DoD | — | planned |

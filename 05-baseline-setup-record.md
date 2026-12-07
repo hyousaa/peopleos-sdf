@@ -20,9 +20,9 @@ sdf_version: 0.3.0
 
 | Decision | Choice | Reason |
 |---|---|---|
-| Repository location | Separate code repository `peopleos` (per this repository's README), not this documentation set | DPP documents are pinned by commit, not copied; code history and document history move at different rates |
-| Repository layout | One repository for backend and frontend | Modular monolith (ADR-0001); split adds no value for a solo build |
-| Top-level structure | `backend/` (cmd, internal/platform, internal/modules, migrations, tests), `frontend/` (src/app, features, components, api) | Mirrors the DPP Component Design module map |
+| Repository location | Separate code repositories `peopleos-be` and `peopleos-fe`, not this documentation set | DPP documents are pinned by commit, not copied; code history and document history move at different rates |
+| Repository layout | Backend and frontend in separate repositories (ADR-0006); the backend is a modular monolith | The two sides have no shared build, toolchain or release cadence; split is at repository level only, no service extraction |
+| Top-level structure | `peopleos-be`: `cmd/`, `internal/app`, `internal/platform`, `internal/shared`, `internal/modules/<module>/{domain,port,usecase,adapter}`, `migrations/`, `tests/`. `peopleos-fe`: `src/app`, `src/shared`, `src/features/<feature>/{domain,usecase,port,adapter}` | Mirrors the DPP Component Design module map and the Clean Architecture dependency rule in ADR-0006 |
 | Branching | Trunk-based: short-lived branches, squash to `main` | Git Workflow standard; solo review |
 | DPP documents | Separate repo [hyousaa/peopleos-dpp](https://github.com/hyousaa/peopleos-dpp), pinned by commit in the Intake Manifest | SDF rule: reference, do not copy |
 
@@ -52,8 +52,8 @@ Steps from a clean machine:
 
 1. `git clone` the repository; checkout the pinned baseline revision.
 2. `docker compose up -d db` — PostgreSQL 16 on `localhost:5432`.
-3. `cd backend && go mod download && make migrate-up` — forward-only migrations.
-4. `cd frontend && npm ci` (applies from the first UI work item; until then the repository has no `frontend/` folder).
+3. From the `peopleos-be` root, `go mod download && make migrate-up` — forward-only migrations.
+4. Clone `peopleos-fe` and run `npm ci` there (applies from the first UI work item, WI-017; the frontend repository stays empty until then).
 5. `make test` (backend unit + integration) and `npm run test` (frontend) must pass.
 6. `docker compose up` runs the full stack; open `http://localhost:8080`.
 
