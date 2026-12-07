@@ -4,7 +4,7 @@ title: Engineering Intake Manifest — PeopleOS R1
 type: project-document
 framework_type: template
 status: draft
-version: 1.0.0
+version: 1.1.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [prd, planning-readiness-review]
@@ -21,8 +21,9 @@ sdf_version: 0.3.0
 | Field | Value |
 |---|---|
 | DPP repository | [hyousaa/peopleos-dpp](https://github.com/hyousaa/peopleos-dpp) |
-| Tag or commit pinned | `23a308772c1e51d4aa22f54a43d99c454c98427d` |
-| Date pinned | 2026-11-29 |
+| Tag or commit pinned | `61993e2177946feea2600168f0606c979fea49d3` |
+| Date pinned | 2026-12-07 |
+| Pin change | Moved from `23a3087` to `61993e2` to consume DEC-013 (dated M3-exit gate review), DEC-014 (wireframe build reference) and DEC-015 (privacy deferral) |
 | Project manifest used | `00-foundation/project-manifest.yaml` |
 | Profile (DPP) | enterprise |
 
@@ -45,7 +46,7 @@ All eight functional requirements are in scope for MVP because the demo journey 
 | Technology Stack | approved | 1.0.0 | Required | Yes | Go, Gin, pgx, PostgreSQL 16, React, TypeScript, Vite |
 | Working Agreements | draft | 0.1.0 | Required | Yes | Definition of Ready/Done used by the checks; consumed as draft (EQ-004) |
 | Test Strategy | approved | 1.0.0 | Required | Yes | Unit and integration levels are developer-owned |
-| Planning Readiness Review | in-review | 1.0.0 | Required | Yes | Decision: conditional go (items 3.3, 6.4 open); consumed as draft (EQ-004) |
+| Planning Readiness Review | in-review | 1.1.0 | Required | Yes | Decision: go for Foundation, next review dated at M3 exit, 2026-12-29 (DEC-013); items 3.3 and 6.4 closed by DEC-014 and DEC-015. Consumed as draft (EQ-004) |
 | Business Rules | approved | 1.0.0 | Required | Yes | BR-001 – BR-031 |
 | Data Model | approved | 1.0.0 | Required | Yes | All MVP entities |
 | API Specification | approved | 1.0.0 | Required (API exists) | Yes | API-001 – API-020 |
@@ -64,15 +65,15 @@ All eight functional requirements are in scope for MVP because the demo journey 
 
 | Gap | Document | Blocking? | EQ | Owner | Due |
 |---|---|---|---|---|---|
-| Wireframes for approval-critical screens are a draft inventory only (readiness item 3.3, a DPP blocking item) | Wireframe Spec | Yes for UI work on S-05/S-06/S-07 (WI-017); no for backend | EQ-001 | UX Designer | 2026-12-10 |
-| Privacy obligations are open legal questions (readiness item 6.4, a DPP blocking item) | Privacy Requirements | Engineering does not downgrade it: the DPP owners must answer or explicitly defer it (EQ-005) | EQ-002 | Product / Legal | Before first real deployment |
+| Wireframes for approval-critical screens are a draft inventory only | Wireframe Spec | No — closed by DEC-014: state tables plus layout inventory are the build reference, high-fidelity wireframes deferred | EQ-001 | UX Designer | Closed 2026-12-07 |
+| Privacy obligations are open legal questions | Privacy Requirements | No — closed by DEC-015: deferred until before any real deployment; R1 carries synthetic data only | EQ-002 | Product / Legal | Closed 2026-12-07 |
 | No production/HA environment; single demo host (NFR-002 non-claim) | Environment Strategy | No — R1 is a demonstration release | EQ-003 | Engineering Lead | Out of R1 scope |
 | Several consumed DPP documents are not `approved` (see register) | Listed in section 3 | Only for the work that depends on each | EQ-004 | Product Manager | 2026-12-10 |
-| DPP gate is a conditional go limited to Foundation work; the next DPP review is after M3 | Planning Readiness Review §8 | Yes, for work beyond Foundation | EQ-005 | Product Manager | After M3 |
+| DPP gate is a go for Foundation, with a dated review at M3 exit before post-Foundation work | Planning Readiness Review §8 | No — the gate is dated (DEC-013) and the two blocking items are closed | EQ-005 | Product Manager | Closed 2026-12-07; review at 2026-12-29 |
 
 ## Completion Criteria
 
-- [x] The DPP source is pinned to an immutable reference (commit `23a3087`).
+- [x] The DPP source is pinned to an immutable reference (commit `61993e2`).
 - [x] Scope is listed as DPP IDs, with deferred items named (DEC-007, DEC-010).
 - [x] Every needed document is registered with its status and version.
 - [x] Every gap has an `EQ-`, an owner and a due date.

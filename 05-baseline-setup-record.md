@@ -4,7 +4,7 @@ title: Baseline Setup Record — PeopleOS
 type: project-document
 framework_type: template
 status: draft
-version: 1.0.0
+version: 1.1.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [technology-stack, architecture-overview, working-agreements]

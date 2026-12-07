@@ -14,7 +14,7 @@ Engineering builds from an immutable DPP reference:
 | | |
 |---|---|
 | DPP repository | [hyousaa/peopleos-dpp](https://github.com/hyousaa/peopleos-dpp) |
-| Pinned commit | `23a308772c1e51d4aa22f54a43d99c454c98427d` |
+| Pinned commit | `61993e2177946feea2600168f0606c979fea49d3` |
 | Release | R1 (MVP) — FR-001 – FR-008, NFR-001 – NFR-012 |
 | Deferred | SSO/SAML, SCIM by DEC-010; payroll/attendance/recruitment by DEC-007 |
 
@@ -23,7 +23,7 @@ Engineering builds from an immutable DPP reference:
 | # | Document | SDF activity | What it does |
 |---|---|---|---|
 | 1 | [Engineering Intake Manifest](01-engineering-intake-manifest.md) | Intake | Pins the DPP commit and registers every consumed document; lists gaps as `EQ-` |
-| 2 | [Engineering Readiness Review](02-engineering-readiness-review.md) | Intake | Go / no-go against the DPP entry criteria. Foundation-only go, matching the DPP gate; the rest waits for the DPP review after M3 |
+| 2 | [Engineering Readiness Review](02-engineering-readiness-review.md) | Intake | Go / no-go against the DPP entry criteria. Foundation now; the rest waits for the DPP review dated at M3 exit (DEC-013) |
 | 3 | [Implementation Plan](03-implementation-plan.md) | Intake, Implement | 17 work items (`WI-`) mapped to DPP IDs; 84 acceptance criteria coverage check |
 | 4 | [Engineering Query Log](04-engineering-query-log.md) | All | Questions, conflicts and gaps sent to DPP owners (`EQ-`) |
 | 5 | [Baseline Setup Record](05-baseline-setup-record.md) | Baseline | Repository, standards, environment, configuration, build and checks |
@@ -68,7 +68,7 @@ python3 scripts/export-pdf --root /path/to/peopleos-sdf --out /path/to/peopleos-
 PeopleOS is being built as code in a **separate repository** (`peopleos`). These documents record the engineering process; they do not contain the code.
 
 - The Implementation Plan statuses are real: everything is `planned` until a change is merged.
-- Per the DPP gate, only Foundation work (WI-001 – WI-004, WI-014) may start. The rest waits for a new DPP gate decision after M3 (EQ-005).
+- Per the DPP gate, Foundation work (WI-001 – WI-004, WI-014) starts now. The rest waits for the DPP review dated at M3 exit, target 2026-12-29 (DEC-013).
 - Each pull request in the code repository carries its `WI-` and DPP IDs, following the Change Description template.
 - The Build Record and QE Handoff Package are created when a real build exists. [`illustrative/`](illustrative/) holds samples with invented build facts, kept to show what the documents look like; they are not a claim that anything was built.
 
