@@ -20,6 +20,7 @@ sdf_version: 0.3.0
 
 | Decision | Choice | Reason |
 |---|---|---|
+| Repository location | Separate code repository `peopleos` (per this repository's README), not this documentation set | DPP documents are pinned by commit, not copied; code history and document history move at different rates |
 | Repository layout | One repository for backend and frontend | Modular monolith (ADR-0001); split adds no value for a solo build |
 | Top-level structure | `backend/` (cmd, internal/platform, internal/modules, migrations, tests), `frontend/` (src/app, features, components, api) | Mirrors the DPP Component Design module map |
 | Branching | Trunk-based: short-lived branches, squash to `main` | Git Workflow standard; solo review |
@@ -30,7 +31,7 @@ sdf_version: 0.3.0
 | SDF source | Value |
 |---|---|
 | SDF repository | https://github.com/RakhaYandra/sdf |
-| SDF version or commit adopted | 0.3.0 (commit `698c99d`) |
+| SDF version or commit adopted | 0.3.0 (commit `b95c318`, `main` at 2026-12-07). Re-pinned from `698c99d`, which no longer resolves on the remote (history rewritten); `sdf-check --project` passes against this commit |
 
 | Standard | Adopted as is / adapted | Deviations |
 |---|---|---|
@@ -44,6 +45,8 @@ sdf_version: 0.3.0
 ## 3. Development environment
 
 Prerequisites: Go 1.22+, Node 20+, Docker + Docker Compose, `golangci-lint`, `psql` client.
+
+Toolchain pinning uses `mise`. Install the static analyser with a pinned version so the Definition of Done check is reproducible: `mise use -g golangci-lint@2.15.0`. Remaining checks (`go`, `node`, `docker`) are satisfied by the version floors above.
 
 Steps from a clean machine:
 

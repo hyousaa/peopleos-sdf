@@ -16,7 +16,7 @@ sdf_version: 0.3.0
 
 > Filled for this repository. Questions sent to the PeopleOS DPP owners during intake. Per SDF rules, engineering never resolves a conflict silently; a working assumption keeps unaffected work moving.
 
-## Log
+## 1. Log
 
 | ID | Date | Class | Raised by | DPP items | Question and impact | Working assumption (owner, date) | Status | Resolution (DEC-, document change) |
 |---|---|---|---|---|---|---|---|---|
@@ -26,6 +26,26 @@ sdf_version: 0.3.0
 | EQ-004 | 2026-11-29 | Gap | Engineering Lead | Working Agreements, Planning Readiness Review, UI Design, Privacy Requirements, Integration Specification, Event Tracking Plan, Observability Strategy, Environment Strategy, Requirements Traceability Matrix, Release Plan | These DPP documents are consumed while `draft` or `in-review`. Content may still change. | Use the content as written; any change arrives through the DPP and moves the pin (Product Manager, 2026-12-10) | open | — |
 | EQ-005 | 2026-11-29 | Change proposal | Engineering Lead | Planning Readiness Review §8, items 3.3 and 6.4 | The DPP gate is a conditional go for Foundation only, with items 3.3 and 6.4 blocking and the next review after M3. Engineering starts Foundation work only. Whether the remaining work may start after that review is a DPP decision. | Work beyond Foundation waits for the DPP review (Product Manager, after M3) | open | — |
 | EQ-006 | 2026-12-02 | Gap | Engineering Lead | Data Model §1, §4, §5; ADR-0003; ADR-0005; Authentication & Authorization | The Data Model specified columns for four tables only. WI-002 had to choose columns for the rest, add composite tenant foreign keys for isolation, and defer month partitioning of `audit_logs`. | Answered in DPP commit `23a3087`: the Data Model specifies all 24 tables from the verified schema baseline, records the composite tenant keys and defers partitioning explicitly (DEC-011). WI-002 choices are accepted. | answered | Closed 2026-12-02. WI-003 is no longer held. |
+
+## 2. Dispatch plan
+
+Queries that still need an owner's decision are raised with the exact ask below. Engineering does not answer them on the owner's behalf; each stays `open` until the owner replies and the DPP record changes.
+
+| Query | Asked of | Ask (verbatim intent) | Raised | Target reply |
+|---|---|---|---|---|
+| Gate beyond Foundation (EQ-005) | Product Manager | Start Foundation (WI-001 – WI-004, WI-014) per the gate; record a date for the post-M3 DPP review in the decision log so WI-005 – WI-013 and WI-015 – WI-017 have a defined entry point. No date means the gate stays open with no completion criterion. | 2026-12-07 | 2026-12-10 |
+| Wireframe fidelity (EQ-001) | UX Designer | Confirm the fidelity level for S-05/S-06/S-07: is the draft wireframe inventory sufficient as the build reference, or is a final wireframe required before WI-017? Engineering builds from the UI Design state tables either way; the answer sets when UI polish starts, not whether backend proceeds. | 2026-12-07 | 2026-12-10 |
+| Privacy deferral (EQ-002) | Product / Legal | Record explicitly that privacy obligations are deferred until before a real deployment, since R1 carries synthetic data only. An `open` status with no decision holds the QE handoff; a recorded deferral does not. | 2026-12-07 | Before real deployment |
+
+## 3. Engineering actions not blocked by a query
+
+These are engineering decisions under the Baseline Setup Record, not DPP questions.
+
+| Action | Reference | State |
+|---|---|---|
+| Create the `peopleos` code repository (separate from this documentation set) | Baseline Setup Record §1 | Outstanding |
+| Install and pin `golangci-lint@2.15.0` via `mise` | Baseline Setup Record §3 | Outstanding |
+| Re-pin the SDF commit in the Baseline Setup Record (`698c99d` no longer resolves) | Baseline Setup Record §2 | Done 2026-12-07 |
 
 ## Completion Criteria
 
