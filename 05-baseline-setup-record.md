@@ -44,7 +44,7 @@ sdf_version: 0.3.0
 
 ## 3. Development environment
 
-Prerequisites: Go 1.22+, Node 20+, Docker + Docker Compose, `golangci-lint`, `psql` client.
+Prerequisites: Go 1.26+, Node 20+, Docker + Docker Compose, `golangci-lint`, `psql` client. The backend `go.mod` declares `go 1.26.0` because the patched dependency versions require it.
 
 Toolchain pinning uses `mise`. Install the static analyser with a pinned version so the Definition of Done check is reproducible: `mise use -g golangci-lint@2.15.0`. Remaining checks (`go`, `node`, `docker`) are satisfied by the version floors above.
 
