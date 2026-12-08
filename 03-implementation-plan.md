@@ -22,6 +22,8 @@ sdf_version: 0.3.0
 
 > **Repository layout (ADR-0006):** WI-001 covers creating `peopleos-be` (renamed from `peopleos`) and the empty `peopleos-fe` repository; the Foundation code lives only in `peopleos-be`. WI-017 is the first work item that writes code in `peopleos-fe`.
 
+> **Foundation build record (2026-12-08):** WI-001 – WI-004 and WI-014 are implemented locally on branches `wi-001-baseline`, `wi-002-schema`, `wi-003-auth`, `wi-004-rbac` and `wi-014-isolation`. `make check` passes locally, including the isolation suite. The branches have not been pushed or merged, so the status values below remain `planned` until the pull requests merge.
+
 | ID | Title | Type | Implements (DPP IDs) | Depends on | Status |
 |---|---|---|---|---|---|
 | WI-001 | Repository, build and automated checks baseline | Enabling | SR-008, Working Agreements DoD | — | planned |
