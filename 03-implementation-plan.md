@@ -22,14 +22,14 @@ sdf_version: 0.3.0
 
 > **Repository layout (ADR-0006):** WI-001 covers creating `peopleos-be` (renamed from `peopleos`) and the empty `peopleos-fe` repository; the Foundation code lives only in `peopleos-be`. WI-017 is the first work item that writes code in `peopleos-fe`.
 
-> **Foundation build record (2026-12-08):** WI-001 – WI-004 and WI-014 are implemented locally on branches `wi-001-baseline`, `wi-002-schema`, `wi-003-auth`, `wi-004-rbac` and `wi-014-isolation`. `make check` passes locally, including the isolation suite. The branches have not been pushed or merged, so the status values below remain `planned` until the pull requests merge.
+> **Foundation build record (2026-12-09):** WI-001 – WI-004 and WI-014 merged into `main` through PRs [#1](https://github.com/hyousaa/peopleos-be/pull/1) – [#5](https://github.com/hyousaa/peopleos-be/pull/5). The `check` workflow passes on the merged tip, including build, unit, integration, isolation, lint, `govulncheck` and gitleaks. The Go directive is `1.26.11` so the CI toolchain carries the patched standard library.
 
 | ID | Title | Type | Implements (DPP IDs) | Depends on | Status |
 |---|---|---|---|---|---|
-| WI-001 | Repository, build and automated checks baseline | Enabling | SR-008, Working Agreements DoD | — | planned |
-| WI-002 | Database schema baseline (all MVP tables) | Enabling | Data Model, BR-001, BR-002, ADR-0001 | — | planned |
-| WI-003 | Authentication: login, session, password reset | Feature | FR-001, US-001, AC-001.1, AC-001.2, AC-001.3, AC-001.4, NFR-001, API-001, API-002, API-003, API-029, API-030, ADR-0002 | WI-002 | planned |
-| WI-004 | RBAC: roles, permissions, tenant users, scopes | Feature | FR-002, US-002, US-003, US-004, AC-002.1, AC-002.2, AC-002.3, AC-003.1, AC-003.2, AC-004.1, AC-004.2, AC-004.3, NFR-002, API-021, API-022, API-023, API-024, API-025, API-026, API-027, API-028, ADR-0003 | WI-003 | planned |
+| WI-001 | Repository, build and automated checks baseline | Enabling | SR-008, Working Agreements DoD | — | integrated |
+| WI-002 | Database schema baseline (all MVP tables) | Enabling | Data Model, BR-001, BR-002, ADR-0001 | — | integrated |
+| WI-003 | Authentication: login, session, password reset | Feature | FR-001, US-001, AC-001.1, AC-001.2, AC-001.3, AC-001.4, NFR-001, API-001, API-002, API-003, API-029, API-030, ADR-0002 | WI-002 | integrated |
+| WI-004 | RBAC: roles, permissions, tenant users, scopes | Feature | FR-002, US-002, US-003, US-004, AC-002.1, AC-002.2, AC-002.3, AC-003.1, AC-003.2, AC-004.1, AC-004.2, AC-004.3, NFR-002, API-021, API-022, API-023, API-024, API-025, API-026, API-027, API-028, ADR-0003 | WI-003 | integrated |
 | WI-005 | Organisation: departments, positions, hierarchy | Feature | FR-003, US-005, US-006, US-007, US-008, AC-005.1, AC-005.2, AC-005.3, AC-005.4, AC-006.1, AC-006.2, AC-007.1, AC-007.2, AC-008.1, AC-008.2, API-008, API-031, API-032, API-033, API-034, API-035, API-036 | WI-002, WI-004 | planned |
 | WI-006 | Employee records, self-service and change history | Feature | FR-004, US-009, US-010, US-011, US-012, US-013, AC-009.1, AC-009.2, AC-009.3, AC-010.1, AC-010.2, AC-011.1, AC-011.2, AC-012.1, AC-012.2, AC-012.3, AC-012.4, AC-013.1, AC-013.2, BR-007, BR-008, BR-009, BR-010, BR-011, BR-013, API-004, API-005, API-006, API-007 | WI-005 | planned |
 | WI-007 | Workflow definition and versioning engine | Feature | FR-005, US-019, AC-019.1, AC-019.2, AC-019.3, AC-019.4, ADR-0004, API-017, API-018 | WI-002, WI-004 | planned |
@@ -39,7 +39,7 @@ sdf_version: 0.3.0
 | WI-011 | In-app notifications | Feature | FR-006, US-027, US-028, AC-027.1, AC-027.2, AC-028.1, AC-028.2, API-020, API-037 | WI-008 | planned |
 | WI-012 | Audit logging (append-only) and history views | Feature | FR-007, US-025, US-026, AC-025.1, AC-025.2, AC-025.3, AC-025.4, AC-026.1, AC-026.2, BR-012, NFR-010, ADR-0005, SR-007, API-016 | WI-002 | planned |
 | WI-013 | Role-aware dashboard and reporting | Feature | FR-008, US-029, US-030, US-031, AC-029.1, AC-029.2, AC-029.3, AC-030.1, AC-030.2, AC-031.1, AC-031.2, API-019 | WI-006, WI-008, WI-010 | planned |
-| WI-014 | Tenant isolation suite (CI gate) | Quality | NFR-003, BR-003, BR-004, BR-005, BR-006, MET-03, ADR-0003 | WI-004 | planned |
+| WI-014 | Tenant isolation suite (CI gate) | Quality | NFR-003, BR-003, BR-004, BR-005, BR-006, MET-03, ADR-0003 | WI-004 | integrated |
 | WI-015 | Security controls: input validation, secrets, rate limiting | Security | SR-001, SR-002, SR-003, SR-004, SR-005, SR-006 | WI-003 | planned |
 | WI-016 | Instrumentation: events and monitoring | Instrumentation | EVT-001, EVT-002, EVT-003, EVT-004, EVT-005, EVT-006, EVT-007, EVT-008, EVT-009, EVT-010, EVT-011, EVT-012, MON-001, MON-002, MON-003, MON-004, MON-005, MON-006, NFR-009 | WI-008, WI-012 | planned |
 | WI-017 | Frontend shell and the three approval-critical screens | Feature | FR-004, FR-005, US-012, US-016, US-019, UF-02, UF-03, UF-04, S-05, S-06, S-07, AC-012.1, AC-016.1, AC-019.1, NFR-011, NFR-012 | WI-008, WI-010 | planned |
@@ -52,18 +52,18 @@ Every in-scope Must acceptance criterion has an implementing work item.
 
 | AC | Implemented by | Status |
 |---|---|---|
-| AC-001.1 | WI-003 | planned |
-| AC-001.2 | WI-003 | planned |
-| AC-001.3 | WI-003 | planned |
-| AC-001.4 | WI-003 | planned |
-| AC-002.1 | WI-004 | planned |
-| AC-002.2 | WI-004 | planned |
-| AC-002.3 | WI-004 | planned |
-| AC-003.1 | WI-004 | planned |
-| AC-003.2 | WI-004 | planned |
-| AC-004.1 | WI-004 | planned |
-| AC-004.2 | WI-004 | planned |
-| AC-004.3 | WI-004 | planned |
+| AC-001.1 | WI-003 | integrated |
+| AC-001.2 | WI-003 | integrated |
+| AC-001.3 | WI-003 | integrated |
+| AC-001.4 | WI-003 | integrated |
+| AC-002.1 | WI-004 | integrated |
+| AC-002.2 | WI-004 | integrated |
+| AC-002.3 | WI-004 | integrated |
+| AC-003.1 | WI-004 | integrated |
+| AC-003.2 | WI-004 | integrated |
+| AC-004.1 | WI-004 | integrated |
+| AC-004.2 | WI-004 | integrated |
+| AC-004.3 | WI-004 | integrated |
 | AC-005.1 | WI-005 | planned |
 | AC-005.2 | WI-005 | planned |
 | AC-005.3 | WI-005 | planned |
