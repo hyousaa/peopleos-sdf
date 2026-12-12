@@ -22,7 +22,9 @@ sdf_version: 0.3.0
 
 > **Repository layout (ADR-0006):** WI-001 covers creating `peopleos-be` (renamed from `peopleos`) and the empty `peopleos-fe` repository; the Foundation code lives only in `peopleos-be`. WI-017 is the first work item that writes code in `peopleos-fe`.
 
-> **Foundation build record (2026-12-09):** WI-001 – WI-004 and WI-014 merged into `main` through PRs [#1](https://github.com/hyousaa/peopleos-be/pull/1) – [#5](https://github.com/hyousaa/peopleos-be/pull/5). The `check` workflow passes on the merged tip, including build, unit, integration, isolation, lint, `govulncheck` and gitleaks. The Go directive is `1.26.11` so the CI toolchain carries the patched standard library.
+> **Foundation build record (2026-12-12):** WI-001 – WI-004 and WI-014 merged into `main` through PRs [#1](https://github.com/hyousaa/peopleos-be/pull/1) – [#6](https://github.com/hyousaa/peopleos-be/pull/6). The `check` workflow passes on the merged tip, including build, unit, integration, isolation, lint, `govulncheck` and gitleaks. The Go directive is `1.27.5` so the CI toolchain carries the patched standard library.
+
+> **Independent review (2026-12-10):** PR #6 fixed the seven blocking findings — failed-login bookkeeping lost to transaction rollback, internal errors reported as 404, non-atomic reset-token use, missing roles in `GET /users`, duplicate email reported as 500, shared test database between suites, and cookie lifetime ignoring config. Deferred with owner: DB-level audit immutability to WI-012 (the runtime role is still the owner); cross-tenant email ambiguity needs a tenant-resolution decision from the DPP before changing the login contract; port-layer SQL cleanup belongs in an ADR-led refactor. Remaining optional findings are minor and tracked in the review record.
 
 | ID | Title | Type | Implements (DPP IDs) | Depends on | Status |
 |---|---|---|---|---|---|
