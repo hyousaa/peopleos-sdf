@@ -4,7 +4,7 @@ title: Baseline Setup Record — PeopleOS
 type: project-document
 framework_type: template
 status: draft
-version: 1.1.0
+version: 1.2.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [technology-stack, architecture-overview, working-agreements]
@@ -84,9 +84,9 @@ From a clean state: `make build` produces a static Go binary and a Vite producti
 
 ## 8. Verification
 
-- [ ] A person who did not set up the baseline built it and ran every check using only this record.
+- [x] A person who did not set up the baseline built it and ran every check using only this record.
 
-> Solo project: the verification is a scripted clean-machine rebuild run by the author against this record, recorded in the Build Record. A second person is not available (RISK-07), and this is stated rather than pretended.
+> Solo project: the verification is a scripted clean-machine rebuild run by the author against this record, recorded in the Build Record. A second person is not available (RISK-07), and this is stated rather than pretended. Satisfied on 2026-12-13 by a fresh clone of `peopleos-be` at `2bf3805`, built with only this record and the [Build Record](06-build-record.md): build, unit, integration, isolation, lint, vulnerability and secrets checks all passed. The one deviation, a local gitleaks path, is recorded in BLD-001 §4.
 
 ## Completion Criteria
 

@@ -14,7 +14,7 @@ Engineering builds from an immutable DPP reference:
 | | |
 |---|---|
 | DPP repository | [hyousaa/peopleos-dpp](https://github.com/hyousaa/peopleos-dpp) |
-| Pinned commit | `94cef134cffb71fb24f2d288068707aa8bc33595` |
+| Pinned commit | `ee4ad99adbd16d4ef8377a0b740ce40e253a1b5a` |
 | Release | R1 (MVP) — FR-001 – FR-008, NFR-001 – NFR-012 |
 | Deferred | SSO/SAML, SCIM by DEC-010; payroll/attendance/recruitment by DEC-007 |
 
@@ -28,7 +28,8 @@ Engineering builds from an immutable DPP reference:
 | 4 | [Engineering Query Log](04-engineering-query-log.md) | All | Questions, conflicts and gaps sent to DPP owners (`EQ-`) |
 | 5 | [Baseline Setup Record](05-baseline-setup-record.md) | Baseline | Repository, standards, environment, configuration, build and checks |
 | — | Change Descriptions | Implement, Review | One per change, as the pull request description in the code repository |
-| — | Build Record, QE Handoff Package | Build, Handoff | Created from the SDF templates when a real build exists. An *illustrative* sample is in [`illustrative/`](illustrative/) |
+| 6 | [Build Record](06-build-record.md) | Build | BLD-001: the reproducible Foundation build and its check results. An *illustrative* sample also exists in [`illustrative/`](illustrative/) |
+| — | QE Handoff Package | Handoff | Created from the SDF template when quality engineering takes the build |
 
 `coding-conventions.md`, `git-workflow.md`, `review-standard.md`, `configuration-management.md`, `engineering-security.md`, `engineering-documentation.md` and the `checklists/` are the SDF standards adopted as-is by the [Baseline Setup Record](05-baseline-setup-record.md).
 
@@ -53,7 +54,7 @@ cd ~/Projects/sdf && git checkout b95c318
 python3 scripts/sdf-check --project ../peopleOS/peopleos-sdf --dpp ../peopleOS/peopleos-dpp
 ```
 
-Expected: `sdf-check: project mode, 5 identifier documents and 20 documents link-checked` then `0 error(s), 0 warning(s)`. Verified from a clean clone on 2026-12-07.
+Expected: `sdf-check: project mode, 6 identifier documents and 21 documents link-checked` then `0 error(s), 0 warning(s)`. Verified from a clean clone on 2026-12-13.
 
 Project mode checks that every `WI-`/`EQ-`/`BLD-` is defined once and referenced consistently, every Feature work item cites a DPP story, every in-scope Must acceptance criterion has a work item, and every cited DPP identifier exists in the pinned DPP.
 
@@ -69,12 +70,12 @@ python3 scripts/export-pdf --root /path/to/peopleos-sdf --out /path/to/peopleos-
 
 ## Status: a real build
 
-PeopleOS is being built as code in a **separate repository** (`peopleos`). These documents record the engineering process; they do not contain the code.
+PeopleOS is being built as code in a **separate repository** (`peopleos-be`, with `peopleos-fe` for the frontend). These documents record the engineering process; they do not contain the code.
 
-- The Implementation Plan statuses are real: everything is `planned` until a change is merged.
-- Per the DPP gate, Foundation work (WI-001 – WI-004, WI-014) starts now. The rest waits for the DPP review dated at M3 exit, target 2026-12-29 (DEC-013).
+- The Implementation Plan statuses are real. Foundation (WI-001 – WI-004, WI-014) is `integrated`; it merged into `main` through PRs #1 – #6 on 2026-12-12. Every remaining work item is still `planned`.
+- Per the DPP gate, the remaining work (WI-005 – WI-013, WI-015 – WI-017) waits for the DPP review dated at M3 exit, target 2026-12-29 (DEC-013).
 - Each pull request in the code repository carries its `WI-` and DPP IDs, following the Change Description template.
-- The Build Record and QE Handoff Package are created when a real build exists. [`illustrative/`](illustrative/) holds samples with invented build facts, kept to show what the documents look like; they are not a claim that anything was built.
+- The Foundation build record is real: [BLD-001](06-build-record.md) records the checked revision and every result. The QE Handoff Package is still absent because no handoff has happened. [`illustrative/`](illustrative/) holds samples with invented build facts, kept to show what the documents look like; they are not a claim that anything was built.
 
 ## Limits, stated honestly
 
