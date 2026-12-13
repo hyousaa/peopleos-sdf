@@ -4,7 +4,7 @@ title: Engineering Readiness Review — PeopleOS R1
 type: project-document
 framework_type: template
 status: draft
-version: 1.1.0
+version: 1.2.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [planning-readiness-review]
@@ -14,21 +14,21 @@ sdf_version: 0.3.0
 
 # Engineering Readiness Review — PeopleOS R1
 
-> Filled for this repository. Assesses the [DPP entry criteria](https://github.com/RakhaYandra/sdf/blob/main/docs/04-dpp-integration.md#4-entry-criteria-dpp--sdf) for R1 against the pinned DPP. The DPP Planning Readiness Review concluded **go for Foundation** with a dated next review (DEC-013); this review decides whether engineering can start within those terms.
+> Filled for this repository. Assesses the [DPP entry criteria](https://github.com/RakhaYandra/sdf/blob/main/docs/04-dpp-integration.md#4-entry-criteria-dpp--sdf) for R1 against the pinned DPP. The DPP Planning Readiness Review first concluded **go for Foundation** with a dated next review (DEC-013). That review was then held on 2026-12-13 and returned **go for post-Foundation work** (DEC-023); this review follows it.
 
 ## 1. Entry criteria
 
 | # | Criterion | Result | Evidence (DPP ID or document) |
 |---|---|---|---|
-| 1 | DPP Planning Readiness Review concluded for the scope | Met | Planning Readiness Review §8: Go for Foundation, no blocking items; next review dated at M3 exit, 2026-12-29 (DEC-013) |
+| 1 | DPP Planning Readiness Review concluded for the scope | Met | Planning Readiness Review §8: M3-exit review held 2026-12-13, Go for post-Foundation work, no blocking items (DEC-023) |
 | 2 | Every Must FR has stories; every story has AC | Met | FR-001 – FR-008 → US-001 – US-031; AC-001.1 – AC-031.2 |
 | 3 | In-scope NFRs have measurable targets | Met | NFR-001 – NFR-012, each with a target and verification |
 | 4 | Architecture decisions recorded; stack covers first work items | Met | ADR-0001 – ADR-0005; Technology Stack §1–§5 |
 | 5 | Contracts exist for in-scope behaviour that uses them | Met | API-001 – API-037; Data Model; INT-001 – INT-006 registered |
 | 6 | Design exists for in-scope UI work | Met | UI Design S-05/S-06/S-07 state tables plus the Wireframe Spec layout inventory; high-fidelity wireframes deferred by DEC-014 |
 | 7 | Security and privacy requirements exist where needed | Met | SR-001 – SR-008; PD-001 – PD-008; privacy obligations deferred by DEC-015 until before any real deployment |
-| 8 | Working Agreements define Ready and Done | Partial | Working Agreements §1–§5 are complete, but the document is `draft` (EQ-004) |
-| 9 | DPP version pinned in the Intake Manifest | Met | Commit `94cef13` in the Intake Manifest §1 |
+| 8 | Working Agreements define Ready and Done | Met (recorded condition) | Working Agreements §1–§5 are complete; EQ-004 is closed, so the pinned draft is accepted as written |
+| 9 | DPP version pinned in the Intake Manifest | Met | Commit `cd3fd44` in the Intake Manifest §1 |
 
 ## 2. Engineering risks
 
@@ -47,22 +47,20 @@ sdf_version: 0.3.0
 | Wireframe fidelity for approval-critical screens | EQ-001 | Resolved by DEC-014; build reference is the state tables plus layout inventory | 2026-12-07 |
 | Applicable privacy law and employee-data obligations | EQ-002 | Resolved by DEC-015; deferred until before any real deployment | 2026-12-07 |
 | Whether a separate HA environment is ever needed | EQ-003 | Out of R1 scope | 2026-11-29 |
-| Draft DPP documents consumed | EQ-004 | Consumed as written; changes move the pin via the DPP | Open — ongoing |
-| DPP gate beyond Foundation | EQ-005 | Resolved by DEC-013; review at M3 exit, target 2026-12-29 | 2026-12-07 |
+| Draft DPP documents consumed | EQ-004 | Closed 2026-12-13: the pinned content is accepted as written; changes move the pin | 2026-12-13 |
+| DPP gate beyond Foundation | EQ-005 | Resolved by DEC-013 and then held on 2026-12-13 by DEC-023: Go for post-Foundation work | 2026-12-13 |
 
-EQ-006 is closed: DPP commit `23a3087` specifies all 24 tables, records composite tenant keys and defers monthly audit partitioning. WI-003 is no longer held by it. The DPP pin has since moved to `94cef13` for DEC-013 – DEC-015.
+EQ-006 is closed: DPP commit `23a3087` specifies all 24 tables, records composite tenant keys and defers monthly audit partitioning. WI-003 is no longer held by it. The DPP pin has since moved to `cd3fd44` for DEC-013 – DEC-024.
 
 ## 4. Decision
 
 | | |
 |---|---|
-| **Outcome** | Go — Foundation now, the rest at the dated M3-exit review |
-| **Work that may start** | WI-001 – WI-004 and WI-014 (repository and schema baseline, authentication, RBAC and tenant context, tenant isolation suite), matching the DPP gate "build may start on Foundation (auth, tenant, RBAC)" |
-| **Work that waits, and for what** | WI-005 – WI-013 and WI-015 – WI-017 wait for the DPP review dated at M3 exit, target 2026-12-29 (DEC-013). Their design inputs are no longer blocked: EQ-001 is closed by DEC-014 |
-| **Conditions** | The DPP gate blocking items are closed on the DPP side: DEC-014 (wireframes) and DEC-015 (privacy). The DPP pin moved to `94cef13`. EQ-004 remains open as ongoing tracking of draft inputs, and does not block any work item on its own |
-| **Decided by / date** | Engineering Lead · 2026-12-07 (re-review after the DPP decision) |
-
-> The remaining work starts only after the DPP review at M3 exit records its outcome. When it does, this review is repeated in light form and the date and outcome are added here.
+| **Outcome** | Go — all remaining work may start |
+| **Work that may start** | WI-005 – WI-013 and WI-015 – WI-017, after the M3-exit review held 2026-12-13 returned Go (DEC-023). WI-001 – WI-004 and WI-014 are already integrated |
+| **Work that waits, and for what** | None. The only ordering left is technical dependency, not a gate |
+| **Conditions** | All DPP blocking items are closed (DEC-014, DEC-015); EQ-004 is closed; the DPP pin is `cd3fd44`. DEC-024 closed the two design gaps WI-005 exposed |
+| **Decided by / date** | Engineering Lead · 2026-12-07; re-review after the M3 gate held 2026-12-13 |
 
 ## Completion Criteria
 

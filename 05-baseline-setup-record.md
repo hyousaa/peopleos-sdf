@@ -53,7 +53,7 @@ Steps from a clean machine:
 1. `git clone` the repository; checkout the pinned baseline revision.
 2. `docker compose up -d db` — PostgreSQL 16 on `localhost:5432`.
 3. From the `peopleos-be` root, `go mod download && make migrate-up` — forward-only migrations.
-4. Clone `peopleos-fe` and run `npm ci` there (applies from the first UI work item, WI-017; the frontend repository stays empty until then).
+4. Clone `peopleos-fe` and run `npm ci` there (applies from the first UI work item, WI-017; until then the repository holds only a README and `.gitignore`, and no build is claimed).
 5. `make test` (backend unit + integration) and `npm run test` (frontend) must pass.
 6. `docker compose up` runs the full stack; open `http://localhost:8080`.
 

@@ -4,7 +4,7 @@ title: Engineering Intake Manifest — PeopleOS R1
 type: project-document
 framework_type: template
 status: draft
-version: 1.4.0
+version: 1.5.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [prd, planning-readiness-review]
@@ -21,9 +21,9 @@ sdf_version: 0.3.0
 | Field | Value |
 |---|---|
 | DPP repository | [hyousaa/peopleos-dpp](https://github.com/hyousaa/peopleos-dpp) |
-| Tag or commit pinned | `ee4ad99adbd16d4ef8377a0b740ce40e253a1b5a` |
+| Tag or commit pinned | `cd3fd44b48122528498330b6959e4cb8d9b2d4ee` |
 | Date pinned | 2026-12-13 |
-| Pin change | `23a3087` → `61993e2` for DEC-013 (dated M3-exit gate review), DEC-014 (wireframe build reference) and DEC-015 (privacy deferral); `61993e2` → `94cef13` for the dated open questions and the closed readiness criterion; `94cef13` → `ee4ad99` for DEC-016 – DEC-022, the tenant slug, the optional login tenant parameter and the readiness items moved to Pass |
+| Pin change | `23a3087` → `61993e2` for DEC-013 (dated M3-exit gate review), DEC-014 (wireframe build reference) and DEC-015 (privacy deferral); `61993e2` → `94cef13` for the dated open questions and the closed readiness criterion; `94cef13` → `ee4ad99` for DEC-016 – DEC-022, the tenant slug, the optional login tenant parameter and the readiness items moved to Pass; `ee4ad99` → `cd3fd44` for DEC-023 (M3 review held), DEC-024 (department manager and organisation:read) and the API-008 tree endpoint |
 | Project manifest used | `00-foundation/project-manifest.yaml` |
 | Profile (DPP) | enterprise |
 
@@ -46,10 +46,10 @@ All eight functional requirements are in scope for MVP because the demo journey 
 | Technology Stack | approved | 1.0.0 | Required | Yes | Go, Gin, pgx, PostgreSQL 16, React, TypeScript, Vite |
 | Working Agreements | draft | 0.1.0 | Required | Yes | Definition of Ready/Done used by the checks; consumed as draft (EQ-004) |
 | Test Strategy | approved | 1.0.0 | Required | Yes | Unit and integration levels are developer-owned |
-| Planning Readiness Review | in-review | 1.2.0 | Required | Yes | Decision: go for Foundation, next review dated at M3 exit, 2026-12-29 (DEC-013); every criterion now Pass except the repeat-review checkbox, which belongs to the M3 exit. Consumed under EQ-004 (closed) |
+| Planning Readiness Review | in-review | 1.3.0 | Required | Yes | M3-exit review held 2026-12-13 by DEC-023: Go for post-Foundation work, every criterion Pass. Consumed under EQ-004 (closed) |
 | Business Rules | approved | 1.0.0 | Required | Yes | BR-001 – BR-031 |
-| Data Model | approved | 1.2.0 | Required | Yes | All MVP entities; `tenants.slug` added by DEC-022 |
-| API Specification | approved | 1.2.0 | Required (API exists) | Yes | API-001 – API-037 (administrative endpoints added by DEC-012); API-001 accepts the optional `tenant` slug (DEC-022) |
+| Data Model | approved | 1.3.0 | Required | Yes | All MVP entities; `tenants.slug` (DEC-022) and `departments.manager_employee_id` (DEC-024) |
+| API Specification | approved | 1.3.0 | Required (API exists) | Yes | API-001 – API-037; API-001 accepts the optional `tenant` slug (DEC-022); API-008 includes the organisation tree |
 | UI Design, Prototype, Design System, Accessibility | draft | 1.0.0 | Required (UI) | Yes | S-05, S-06, S-07; UF-01 – UF-06; consumed as draft (EQ-004) |
 | Security Requirements, Access Control Matrix, Auth | approved | 1.0.0 | Required | Yes | SR-001 – SR-008; EX-01, EX-02 |
 | Privacy Requirements, Data Classification | draft / approved | 1.0.0 | Required (personal data) | Yes | PD-001 – PD-008; legal questions deferred until before any real deployment by DEC-015; consumed as draft (EQ-004) |
@@ -69,11 +69,11 @@ All eight functional requirements are in scope for MVP because the demo journey 
 | Privacy obligations are open legal questions | Privacy Requirements | No — closed by DEC-015: deferred until before any real deployment; R1 carries synthetic data only | EQ-002 | Product / Legal | Closed 2026-12-07 |
 | No production/HA environment; single demo host (NFR-002 non-claim) | Environment Strategy | No — R1 is a demonstration release | EQ-003 | Engineering Lead | Out of R1 scope |
 | Several consumed DPP documents are not `approved` (see register) | Listed in section 3 | No — closed 2026-12-13: the pinned content is accepted as written, and any change moves the pin | EQ-004 | Product Manager | Closed 2026-12-13 |
-| DPP gate is a go for Foundation, with a dated review at M3 exit before post-Foundation work | Planning Readiness Review §8 | No — the gate is dated (DEC-013) and the two blocking items are closed | EQ-005 | Product Manager | Closed 2026-12-07; review at 2026-12-29 |
+| DPP gate is a go for Foundation, with a dated review at M3 exit before post-Foundation work | Planning Readiness Review §8 | No — the M3 review was held 2026-12-13 by DEC-023 and returned Go | EQ-005 | Product Manager | Closed 2026-12-13 |
 
 ## Completion Criteria
 
-- [x] The DPP source is pinned to an immutable reference (commit `ee4ad99`).
+- [x] The DPP source is pinned to an immutable reference (commit `cd3fd44`).
 - [x] Scope is listed as DPP IDs, with deferred items named (DEC-007, DEC-010).
 - [x] Every needed document is registered with its status and version.
 - [x] Every gap has an `EQ-`, an owner and a due date.

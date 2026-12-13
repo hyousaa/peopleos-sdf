@@ -4,7 +4,7 @@ title: Implementation Plan — PeopleOS R1
 type: project-document
 framework_type: template
 status: draft
-version: 1.0.0
+version: 1.1.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [user-stories, architecture-overview]
@@ -18,11 +18,13 @@ sdf_version: 0.3.0
 
 ## 1. Work items
 
-> **Status column:** real progress. Every item starts `planned` and moves to `in-progress`, `in-review` and `integrated` as its change is merged. Only WI-001 – WI-004 and WI-014 may start now ([Readiness Review](02-engineering-readiness-review.md) §4).
+> **Status column:** real progress. Every item starts `planned` and moves to `in-progress`, `in-review` and `integrated` as its change is merged. WI-001 – WI-005 and WI-014 are integrated; every remaining item may start because the M3 gate was held on 2026-12-13 ([Readiness Review](02-engineering-readiness-review.md) §4, DEC-023).
 
 > **Repository layout (ADR-0006):** WI-001 covers creating `peopleos-be` (renamed from `peopleos`) and the empty `peopleos-fe` repository; the Foundation code lives only in `peopleos-be`. WI-017 is the first work item that writes code in `peopleos-fe`.
 
 > **Foundation build record (2026-12-12):** WI-001 – WI-004 and WI-014 merged into `main` through PRs [#1](https://github.com/hyousaa/peopleos-be/pull/1) – [#6](https://github.com/hyousaa/peopleos-be/pull/6). The `check` workflow passes on the merged tip, including build, unit, integration, isolation, lint, `govulncheck` and gitleaks. The Go directive is `1.27.5` so the CI toolchain carries the patched standard library.
+
+> **WI-005 build record (2026-12-13):** organisation administration merged into `main` at `4f2a449` in `peopleos-be`; the `check` run covers build, unit, integration, isolation, lint, `govulncheck` and gitleaks. Migration `0008` adds `departments.manager_employee_id` and the `organisation:read` permission (DEC-024). Integration tests prove uniqueness, tree depth, manager audit before/after and tenant scoping.
 
 > **Independent review (2026-12-10):** PR #6 fixed the seven blocking findings — failed-login bookkeeping lost to transaction rollback, internal errors reported as 404, non-atomic reset-token use, missing roles in `GET /users`, duplicate email reported as 500, shared test database between suites, and cookie lifetime ignoring config. Deferred with owner: DB-level audit immutability to WI-012 (the runtime role is still the owner); cross-tenant email ambiguity needs a tenant-resolution decision from the DPP before changing the login contract; port-layer SQL cleanup belongs in an ADR-led refactor. Remaining optional findings are minor and tracked in the review record.
 
@@ -32,7 +34,7 @@ sdf_version: 0.3.0
 | WI-002 | Database schema baseline (all MVP tables) | Enabling | Data Model, BR-001, BR-002, ADR-0001 | — | integrated |
 | WI-003 | Authentication: login, session, password reset | Feature | FR-001, US-001, AC-001.1, AC-001.2, AC-001.3, AC-001.4, NFR-001, API-001, API-002, API-003, API-029, API-030, ADR-0002 | WI-002 | integrated |
 | WI-004 | RBAC: roles, permissions, tenant users, scopes | Feature | FR-002, US-002, US-003, US-004, AC-002.1, AC-002.2, AC-002.3, AC-003.1, AC-003.2, AC-004.1, AC-004.2, AC-004.3, NFR-002, API-021, API-022, API-023, API-024, API-025, API-026, API-027, API-028, ADR-0003 | WI-003 | integrated |
-| WI-005 | Organisation: departments, positions, hierarchy | Feature | FR-003, US-005, US-006, US-007, US-008, AC-005.1, AC-005.2, AC-005.3, AC-005.4, AC-006.1, AC-006.2, AC-007.1, AC-007.2, AC-008.1, AC-008.2, API-008, API-031, API-032, API-033, API-034, API-035, API-036 | WI-002, WI-004 | planned |
+| WI-005 | Organisation: departments, positions, hierarchy | Feature | FR-003, US-005, US-006, US-007, US-008, AC-005.1, AC-005.2, AC-005.3, AC-005.4, AC-006.1, AC-006.2, AC-007.1, AC-007.2, AC-008.1, AC-008.2, API-008, API-031, API-032, API-033, API-034, API-035, API-036 | WI-002, WI-004 | integrated |
 | WI-006 | Employee records, self-service and change history | Feature | FR-004, US-009, US-010, US-011, US-012, US-013, AC-009.1, AC-009.2, AC-009.3, AC-010.1, AC-010.2, AC-011.1, AC-011.2, AC-012.1, AC-012.2, AC-012.3, AC-012.4, AC-013.1, AC-013.2, BR-007, BR-008, BR-009, BR-010, BR-011, BR-013, API-004, API-005, API-006, API-007 | WI-005 | planned |
 | WI-007 | Workflow definition and versioning engine | Feature | FR-005, US-019, AC-019.1, AC-019.2, AC-019.3, AC-019.4, ADR-0004, API-017, API-018 | WI-002, WI-004 | planned |
 | WI-008 | Request submission, ordered approval, decision integrity | Feature | FR-005, US-014, US-015, US-016, US-017, US-018, AC-014.1, AC-014.2, AC-014.3, AC-015.1, AC-015.2, AC-016.1, AC-016.2, AC-016.3, AC-016.4, AC-016.5, AC-017.1, AC-017.2, AC-017.3, AC-018.1, AC-018.2, BR-014, BR-015, BR-016, BR-017, BR-018, BR-019, BR-020, BR-021, BR-022, BR-023, NFR-005, NFR-006, API-009, API-010, API-011, API-012, API-013 | WI-007 | planned |
@@ -66,16 +68,16 @@ Every in-scope Must acceptance criterion has an implementing work item.
 | AC-004.1 | WI-004 | integrated |
 | AC-004.2 | WI-004 | integrated |
 | AC-004.3 | WI-004 | integrated |
-| AC-005.1 | WI-005 | planned |
-| AC-005.2 | WI-005 | planned |
-| AC-005.3 | WI-005 | planned |
-| AC-005.4 | WI-005 | planned |
-| AC-006.1 | WI-005 | planned |
-| AC-006.2 | WI-005 | planned |
-| AC-007.1 | WI-005 | planned |
-| AC-007.2 | WI-005 | planned |
-| AC-008.1 | WI-005 | planned |
-| AC-008.2 | WI-005 | planned |
+| AC-005.1 | WI-005 | integrated |
+| AC-005.2 | WI-005 | integrated |
+| AC-005.3 | WI-005 | integrated |
+| AC-005.4 | WI-005 | integrated |
+| AC-006.1 | WI-005 | integrated |
+| AC-006.2 | WI-005 | integrated |
+| AC-007.1 | WI-005 | integrated |
+| AC-007.2 | WI-005 | integrated |
+| AC-008.1 | WI-005 | integrated |
+| AC-008.2 | WI-005 | integrated |
 | AC-009.1 | WI-006 | planned |
 | AC-009.2 | WI-006 | planned |
 | AC-009.3 | WI-006 | planned |
