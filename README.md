@@ -14,7 +14,7 @@ Engineering builds from an immutable DPP reference:
 | | |
 |---|---|
 | DPP repository | [hyousaa/peopleos-dpp](https://github.com/hyousaa/peopleos-dpp) |
-| Pinned commit | `cae4d5cac04f919d5c79a97a9c7b5487e2670e7d` |
+| Pinned commit | `75131a8d3fab854e7f9ce24456dcf81fd9c5836e` |
 | Release | R1 (MVP) — FR-001 – FR-008, NFR-001 – NFR-012 |
 | Deferred | SSO/SAML, SCIM by DEC-010; payroll/attendance/recruitment by DEC-007 |
 
@@ -24,7 +24,7 @@ Engineering builds from an immutable DPP reference:
 |---|---|---|---|
 | 1 | [Engineering Intake Manifest](01-engineering-intake-manifest.md) | Intake | Pins the DPP commit and registers every consumed document; lists gaps as `EQ-` |
 | 2 | [Engineering Readiness Review](02-engineering-readiness-review.md) | Intake | Go / no-go against the DPP entry criteria. Go for all remaining work after the M3 review held 2026-12-13 (DEC-023) |
-| 3 | [Implementation Plan](03-implementation-plan.md) | Intake, Implement | 18 work items (`WI-`) mapped to DPP IDs; 84 acceptance criteria coverage check |
+| 3 | [Implementation Plan](03-implementation-plan.md) | Intake, Implement | 19 work items (`WI-`) mapped to DPP IDs; 84 acceptance criteria coverage check |
 | 4 | [Engineering Query Log](04-engineering-query-log.md) | All | Questions, conflicts and gaps sent to DPP owners (`EQ-`) |
 | 5 | [Baseline Setup Record](05-baseline-setup-record.md) | Baseline | Repository, standards, environment, configuration, build and checks |
 | — | Change Descriptions | Implement, Review | One per change, as the pull request description in the code repository |
@@ -72,7 +72,7 @@ python3 scripts/export-pdf --root /path/to/peopleos-sdf --out /path/to/peopleos-
 
 PeopleOS is being built as code in a **separate repository** (`peopleos-be`, with `peopleos-fe` for the frontend). These documents record the engineering process; they do not contain the code.
 
-- The Implementation Plan statuses are real. Foundation (WI-001 – WI-004, WI-014) merged into `main` through PRs #1 – #6 on 2026-12-12; WI-005 (organisation administration), WI-006 (employee records, directory, self-service and history), WI-007 (workflow definition and versioning) and WI-008 (request submission and ordered approval) merged on 2026-12-13. Nine of eighteen work items are `integrated`; WI-018 was added for the employee change requests that need the workflow engine (DEC-025).
+- The Implementation Plan statuses are real. Foundation (WI-001 – WI-004, WI-014) merged into `main` through PRs #1 – #6 on 2026-12-12; WI-005 (organisation administration), WI-006 (employee records, directory, self-service and history), WI-007 (workflow definition and versioning), WI-008 (request submission and ordered approval), WI-009 (request wiring), WI-010 (leave balances, requests and ledger) and WI-018 (employee change requests) merged on 2026-12-13. Twelve of nineteen work items are `integrated`; WI-019 holds leave-type administration, which is `Should` and not part of R1's demo.
 - The M3-exit DPP review was held on 2026-12-13, ahead of its 2026-12-29 target, and returned Go (DEC-023). Every remaining work item may start; the order is now technical dependency only.
 - Each pull request in the code repository carries its `WI-` and DPP IDs, following the Change Description template.
 - The Foundation build record is real: [BLD-001](06-build-record.md) records the checked revision and every result. The QE Handoff Package is still absent because no handoff has happened. [`illustrative/`](illustrative/) holds samples with invented build facts, kept to show what the documents look like; they are not a claim that anything was built.
