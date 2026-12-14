@@ -27,18 +27,98 @@ sdf_version: 0.3.0
 | Environment | One `docker compose` stack: db, migrate, seed, api, web on `http://localhost:8080` |
 | Credentials | Seeded demo users (`admin@`, `manager@`, `employee@acme.test`) with the operator-supplied `SEED_PASSWORD` |
 
-## 2. What is integrated
+## 2. Scope and Status
 
-| Area | Evidence |
-|---|---|
-| Auth, tenant, RBAC | Backend integration + isolation suites |
-| Organisation, employees, scoped reads | Integration tests |
-| Workflow configuration and ordered approval | Integration tests incl. single-decision guard |
-| Leave ledger, debit and reversal | Integration tests |
-| Employee change requests | Integration tests with before/after audit |
-| Notifications, audit read, dashboard | Integration tests |
-| Security limits and instrumentation | Integration tests, `/metrics` |
-| Frontend shell and screens | 14 Vitest tests, production build |
+Every in-scope acceptance criterion and the work item that integrated it. "Integrated" means the code and its automated test merged; it does not mean QE accepted it.
+
+| AC | Work item | State |
+|---|---|---|
+| AC-001.1 | WI-003 | integrated |
+| AC-001.2 | WI-003 | integrated |
+| AC-001.3 | WI-003 | integrated |
+| AC-001.4 | WI-003 | integrated |
+| AC-002.1 | WI-004 | integrated |
+| AC-002.2 | WI-004 | integrated |
+| AC-002.3 | WI-004 | integrated |
+| AC-003.1 | WI-004 | integrated |
+| AC-003.2 | WI-004 | integrated |
+| AC-004.1 | WI-004 | integrated |
+| AC-004.2 | WI-004 | integrated |
+| AC-004.3 | WI-004 | integrated |
+| AC-005.1 | WI-005 | integrated |
+| AC-005.2 | WI-005 | integrated |
+| AC-005.3 | WI-005 | integrated |
+| AC-005.4 | WI-005 | integrated |
+| AC-006.1 | WI-005 | integrated |
+| AC-006.2 | WI-005 | integrated |
+| AC-007.1 | WI-005 | integrated |
+| AC-007.2 | WI-005 | integrated |
+| AC-008.1 | WI-005 | integrated |
+| AC-008.2 | WI-005 | integrated |
+| AC-009.1 | WI-006 | planned |
+| AC-009.2 | WI-006 | planned |
+| AC-009.3 | WI-006 | planned |
+| AC-010.1 | WI-006 | planned |
+| AC-010.2 | WI-006 | planned |
+| AC-011.1 | WI-006 | planned |
+| AC-011.2 | WI-006 | planned |
+| AC-012.1 | WI-018 | integrated |
+| AC-012.2 | WI-018 | integrated |
+| AC-012.3 | WI-018 | integrated |
+| AC-012.4 | WI-018 | integrated |
+| AC-013.1 | WI-006 | planned |
+| AC-013.2 | WI-006 | planned |
+| AC-014.1 | WI-008 | integrated |
+| AC-014.2 | WI-008 | integrated |
+| AC-014.3 | WI-008 | integrated |
+| AC-015.1 | WI-008 | integrated |
+| AC-015.2 | WI-008 | integrated |
+| AC-016.1 | WI-008 | integrated |
+| AC-016.2 | WI-008 | integrated |
+| AC-016.3 | WI-008 | integrated |
+| AC-016.4 | WI-008 | integrated |
+| AC-016.5 | WI-008 | integrated |
+| AC-017.1 | WI-008 | integrated |
+| AC-017.2 | WI-008 | integrated |
+| AC-017.3 | WI-008 | integrated |
+| AC-018.1 | WI-008 | integrated |
+| AC-018.2 | WI-008 | integrated |
+| AC-019.1 | WI-007 | integrated |
+| AC-019.2 | WI-007 | integrated |
+| AC-019.3 | WI-007 | integrated |
+| AC-019.4 | WI-007 | integrated |
+| AC-020.1 | WI-010 | integrated |
+| AC-020.2 | WI-010 | integrated |
+| AC-021.1 | WI-010 | integrated |
+| AC-021.2 | WI-010 | integrated |
+| AC-021.3 | WI-010 | integrated |
+| AC-021.4 | WI-010 | integrated |
+| AC-021.5 | WI-010 | integrated |
+| AC-022.1 | WI-010 | integrated |
+| AC-022.2 | WI-010 | integrated |
+| AC-023.1 | WI-019 | integrated |
+| AC-023.2 | WI-019 | integrated |
+| AC-024.1 | WI-010 | integrated |
+| AC-024.2 | WI-010 | integrated |
+| AC-025.1 | WI-012 | integrated |
+| AC-025.2 | WI-012 | integrated |
+| AC-025.3 | WI-012 | integrated |
+| AC-025.4 | WI-012 | integrated |
+| AC-026.1 | WI-011 | integrated |
+| AC-026.2 | WI-011 | integrated |
+| AC-027.1 | WI-011 | integrated |
+| AC-027.2 | WI-011 | integrated |
+| AC-028.1 | WI-011 | integrated |
+| AC-028.2 | WI-011 | integrated |
+| AC-029.1 | WI-013 | integrated |
+| AC-029.2 | WI-013 | integrated |
+| AC-029.3 | WI-013 | integrated |
+| AC-030.1 | WI-013 | integrated |
+| AC-030.2 | WI-013 | integrated |
+| AC-031.1 | WI-013 | integrated |
+| AC-031.2 | WI-013 | integrated |
+
+Integrated areas and their evidence: auth/tenant/RBAC and isolation (backend integration + isolation suites), organisation and employees (integration tests), workflow configuration and ordered approval (integration tests incl. single-decision guard), leave ledger debit/reversal, change requests with before/after audit, notifications, audit read, dashboard, security limits and `/metrics`, and the frontend shell and screens (14 Vitest tests plus the production build).
 
 ## 3. Journeys for QE
 
