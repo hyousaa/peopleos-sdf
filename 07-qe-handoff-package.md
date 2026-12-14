@@ -124,11 +124,11 @@ Integrated areas and their evidence: auth/tenant/RBAC and isolation (backend int
 
 | # | Journey | State |
 |---|---|---|
-| J1 | Login as administrator, manager and employee | Automated login spec; other roles manual |
-| J2 | Onboarding request with two-level approval | Manual |
-| J3 | Employee change request applied through approval | Manual |
-| J4 | Leave approved with exactly one balance debit | Manual |
-| J5 | Auditor reconstructs an approval chain | Manual |
+| J1 | Login as administrator, manager and employee | Spec written; e2e job not completed |
+| J2 | Onboarding request with two-level approval | Spec written; e2e job not completed |
+| J3 | Employee change request applied through approval | Spec written; e2e job not completed |
+| J4 | Leave approved with exactly one balance debit | Spec written; e2e job not completed |
+| J5 | Auditor reconstructs an approval chain | Spec written; e2e job not completed |
 
 The Playwright journey job against the compose stack is the remaining automation; until it exists, these are executed by hand and recorded in the release plan evidence table.
 

@@ -81,9 +81,9 @@ From a clean state, following the [Baseline Setup Record](05-baseline-setup-reco
 
 | Check | Result | Evidence |
 |---|---|---|
-| Backend `check` | Pass | CI run `49215946069`: build, unit, integration, isolation, lint, `govulncheck`, gitleaks, image build |
-| Frontend `check` | Pass | CI run `49215952590`: `npm ci`, `tsc --noEmit`, ESLint, 14 Vitest tests, production build, image build |
-| One-command stack | Defined | `docker compose config` passes; db, migrate, seed, api and web are wired with a seed dependency. A full end-to-end run by a second person is still open. |
+| Backend `check` | Pass | CI run `49237266316`: build, unit, integration, isolation, lint, `govulncheck`, gitleaks, image build |
+| Frontend `check` | Pass | CI run `49233884547` job `check`: `npm ci`, `tsc --noEmit`, ESLint, 14 Vitest tests, production build, image build |
+| One-command stack | **Not proven** | `docker compose config` passes and both images build in CI, but a local build exceeded ten minutes and the CI e2e job was cancelled while still building. No end-to-end run has completed. |
 | Documentation checks | Pass | `sdf-check`: 0 errors, 0 warnings |
 
 ## Known limits
@@ -93,6 +93,13 @@ From a clean state, following the [Baseline Setup Record](05-baseline-setup-reco
 - No accessibility audit; the target remains intent (NFR-011), not conformance.
 - No rollback rehearsal; the single demo environment is recreated.
 - No production environment, no 24/7 support, no compliance certification.
+
+## Open evidence
+
+- Compose run end to end, including `/readyz` and a UI login.
+- The five Playwright journeys and the axe assertions (specs written, never executed).
+- Restore rehearsal against a temporary database.
+- k6 smoke: k6 is absent; the script exists and the exception is recorded in DEC-045.
 
 ## Completion Criteria
 
