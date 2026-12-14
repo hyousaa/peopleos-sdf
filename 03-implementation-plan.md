@@ -42,6 +42,8 @@ sdf_version: 0.3.0
 
 > **WI-017 build record (2026-12-13):** the frontend shell and the three approval-critical screens merged in `peopleos-fe` at `b6e4588`. React 18 + TypeScript + Vite with TanStack Query, cookie-only auth and per-feature inward layers. Pending Approvals, Request Detail (with 409/403 conflict states) and Workflow Configuration are implemented; other rail entries are explicit placeholders. `tsc --noEmit`, ESLint, 14 Vitest tests and the production build pass. Playwright covers the login screen; full journey specs need the seeded backend.
 
+> **M8 demo environment (2026-12-13):** the one-command stack (db, migrate, seed, api, web) is defined in `peopleos-be`, images build in CI, and the remaining screens (dashboard, employees, leave, audit) merged in `peopleos-fe` at `d1a367f`. BLD-002 and the QE Handoff Package record the evidence; the compose run end to end and the five scripted journeys remain open.
+
 > **Independent review (2026-12-10):** PR #6 fixed the seven blocking findings — failed-login bookkeeping lost to transaction rollback, internal errors reported as 404, non-atomic reset-token use, missing roles in `GET /users`, duplicate email reported as 500, shared test database between suites, and cookie lifetime ignoring config. Deferred with owner: DB-level audit immutability to WI-012 (the runtime role is still the owner); cross-tenant email ambiguity needs a tenant-resolution decision from the DPP before changing the login contract; port-layer SQL cleanup belongs in an ADR-led refactor. Remaining optional findings are minor and tracked in the review record.
 
 | ID | Title | Type | Implements (DPP IDs) | Depends on | Status |

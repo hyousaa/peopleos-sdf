@@ -14,7 +14,7 @@ Engineering builds from an immutable DPP reference:
 | | |
 |---|---|
 | DPP repository | [hyousaa/peopleos-dpp](https://github.com/hyousaa/peopleos-dpp) |
-| Pinned commit | `a553febd6b8515069e252125fb7491c66cdf619f` |
+| Pinned commit | `d0f7abd93d6dd9b79b7e187563ec9d69c25b5b83` |
 | Release | R1 (MVP) — FR-001 – FR-008, NFR-001 – NFR-012 |
 | Deferred | SSO/SAML, SCIM by DEC-010; payroll/attendance/recruitment by DEC-007 |
 
@@ -29,7 +29,7 @@ Engineering builds from an immutable DPP reference:
 | 5 | [Baseline Setup Record](05-baseline-setup-record.md) | Baseline | Repository, standards, environment, configuration, build and checks |
 | — | Change Descriptions | Implement, Review | One per change, as the pull request description in the code repository |
 | 6 | [Build Record](06-build-record.md) | Build | BLD-001: the reproducible Foundation build and its check results. An *illustrative* sample also exists in [`illustrative/`](illustrative/) |
-| — | QE Handoff Package | Handoff | Created from the SDF template when quality engineering takes the build |
+| 7 | [QE Handoff Package](07-qe-handoff-package.md) | Handoff | R1 handoff: build under test, integrated areas, the five journeys and the known limits |
 
 `coding-conventions.md`, `git-workflow.md`, `review-standard.md`, `configuration-management.md`, `engineering-security.md`, `engineering-documentation.md` and the `checklists/` are the SDF standards adopted as-is by the [Baseline Setup Record](05-baseline-setup-record.md).
 

@@ -63,3 +63,39 @@ From a clean state, following the [Baseline Setup Record](05-baseline-setup-reco
 - [x] The source revision is exact and the main line was green at it.
 - [ ] Someone other than the builder reproduced or can reproduce the build from this record. (Solo project: no second person is available. The author's fresh-clone rebuild is recorded in §4 instead.)
 - [x] Results of every check are recorded.
+
+---
+
+# Build Record: PeopleOS R1 demonstration build (BLD-002)
+
+| Field | Value |
+|---|---|
+| ID | BLD-002 |
+| Date and builder | 2026-12-13, engineering lead (solo project, RISK-07) |
+| Source revisions | `b21d7842ee392fa8671d1570813443590d7fee82` in `peopleos-be`; `d1a367fba39de5a37d95120b25846d7ece6063a9` in `peopleos-fe`; DPP pin `d0f7abd93d6dd9b79b7e187563ec9d69c25b5b83` |
+| Scope | Full R1: WI-001 – WI-019, including notifications, audit read, dashboard, security limits, instrumentation, leave-type administration and the frontend |
+| Build environment | Backend: Go 1.27.5, PostgreSQL 16, golangci-lint 2.15.0 in CI. Frontend: Node 20, Vite 5, TypeScript 5. Images built with Docker. |
+| Artefacts | `peopleos-api` image (multi-stage, distroless runtime) and `peopleos-web` image (nginx plus static assets). Both built by CI, not published. |
+
+## Checks
+
+| Check | Result | Evidence |
+|---|---|---|
+| Backend `check` | Pass | CI run `49215946069`: build, unit, integration, isolation, lint, `govulncheck`, gitleaks, image build |
+| Frontend `check` | Pass | CI run `49215952590`: `npm ci`, `tsc --noEmit`, ESLint, 14 Vitest tests, production build, image build |
+| One-command stack | Defined | `docker compose config` passes; db, migrate, seed, api and web are wired with a seed dependency. A full end-to-end run by a second person is still open. |
+| Documentation checks | Pass | `sdf-check`: 0 errors, 0 warnings |
+
+## Known limits
+
+- The demo stack has not been run end to end by a second person; the author started the dev server and verified the build, but the compose journey is open.
+- Playwright journey coverage beyond the login screen is pending the seeded CI job.
+- No accessibility audit; the target remains intent (NFR-011), not conformance.
+- No rollback rehearsal; the single demo environment is recreated.
+- No production environment, no 24/7 support, no compliance certification.
+
+## Completion Criteria
+
+- [x] The source revisions are exact and both main lines were green at them.
+- [ ] Someone other than the builder reproduced the build. (Solo project; the open compose run is recorded above.)
+- [x] Results of every available check are recorded.
