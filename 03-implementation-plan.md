@@ -18,7 +18,7 @@ sdf_version: 0.3.0
 
 ## 1. Work items
 
-> **Status column:** real progress. Every item starts `planned` and moves to `in-progress`, `in-review` and `integrated` as its change is merged. WI-001 – WI-016, WI-018 and WI-019 are integrated; WI-017 (frontend) remains planned ([Readiness Review](02-engineering-readiness-review.md) §4, DEC-023).
+> **Status column:** real progress. Every item starts `planned` and moves to `in-progress`, `in-review` and `integrated` as its change is merged. All nineteen work items are integrated ([Readiness Review](02-engineering-readiness-review.md) §4, DEC-023).
 
 > **Repository layout (ADR-0006):** WI-001 covers creating `peopleos-be` (renamed from `peopleos`) and the empty `peopleos-fe` repository; the Foundation code lives only in `peopleos-be`. WI-017 is the first work item that writes code in `peopleos-fe`.
 
@@ -40,6 +40,8 @@ sdf_version: 0.3.0
 
 > **WI-015 / WI-016 / WI-019 build record (2026-12-13):** security limits, telemetry and leave-type administration merged at `0cc6d2f` in `peopleos-be`. Auth is limited per IP and writes per user (429 + `Retry-After`); bodies over 1 MiB return 413. EVT-001 – EVT-012 are emitted as structured logs, and `/metrics` exposes HTTP and event counters without a new dependency. Leave types support list/create/update/delete with soft delete and in-use refusal (AC-023).
 
+> **WI-017 build record (2026-12-13):** the frontend shell and the three approval-critical screens merged in `peopleos-fe` at `b6e4588`. React 18 + TypeScript + Vite with TanStack Query, cookie-only auth and per-feature inward layers. Pending Approvals, Request Detail (with 409/403 conflict states) and Workflow Configuration are implemented; other rail entries are explicit placeholders. `tsc --noEmit`, ESLint, 14 Vitest tests and the production build pass. Playwright covers the login screen; full journey specs need the seeded backend.
+
 > **Independent review (2026-12-10):** PR #6 fixed the seven blocking findings — failed-login bookkeeping lost to transaction rollback, internal errors reported as 404, non-atomic reset-token use, missing roles in `GET /users`, duplicate email reported as 500, shared test database between suites, and cookie lifetime ignoring config. Deferred with owner: DB-level audit immutability to WI-012 (the runtime role is still the owner); cross-tenant email ambiguity needs a tenant-resolution decision from the DPP before changing the login contract; port-layer SQL cleanup belongs in an ADR-led refactor. Remaining optional findings are minor and tracked in the review record.
 
 | ID | Title | Type | Implements (DPP IDs) | Depends on | Status |
@@ -60,7 +62,7 @@ sdf_version: 0.3.0
 | WI-014 | Tenant isolation suite (CI gate) | Quality | NFR-003, BR-003, BR-004, BR-005, BR-006, MET-03, ADR-0003 | WI-004 | integrated |
 | WI-015 | Security controls: input validation, secrets, rate limiting | Security | SR-001, SR-002, SR-003, SR-004, SR-005, SR-006 | WI-003 | integrated |
 | WI-016 | Instrumentation: events and monitoring | Instrumentation | EVT-001, EVT-002, EVT-003, EVT-004, EVT-005, EVT-006, EVT-007, EVT-008, EVT-009, EVT-010, EVT-011, EVT-012, MON-001, MON-002, MON-003, MON-004, MON-005, MON-006, NFR-009 | WI-008, WI-012 | integrated |
-| WI-017 | Frontend shell and the three approval-critical screens | Feature | FR-004, FR-005, US-012, US-016, US-019, UF-02, UF-03, UF-04, S-05, S-06, S-07, AC-012.1, AC-016.1, AC-019.1, NFR-011, NFR-012 | WI-008, WI-010 | planned |
+| WI-017 | Frontend shell and the three approval-critical screens | Feature | FR-004, FR-005, US-012, US-016, US-019, UF-02, UF-03, UF-04, S-05, S-06, S-07, AC-012.1, AC-016.1, AC-019.1, NFR-011, NFR-012 | WI-008, WI-010 | integrated |
 | WI-018 | Employee change requests through the workflow engine | Feature | FR-004, US-012, AC-012.1, AC-012.2, AC-012.3, AC-012.4, BR-010, BR-011, API-007 | WI-008 | integrated |
 | WI-019 | Leave type administration (Should) | Feature | FR-005, US-023, AC-023.1, AC-023.2 | WI-010 | integrated |
 

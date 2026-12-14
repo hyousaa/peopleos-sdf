@@ -14,7 +14,7 @@ Engineering builds from an immutable DPP reference:
 | | |
 |---|---|
 | DPP repository | [hyousaa/peopleos-dpp](https://github.com/hyousaa/peopleos-dpp) |
-| Pinned commit | `b7d3c7e122512f89e24da7396dc3e316aec8c7a8` |
+| Pinned commit | `a553febd6b8515069e252125fb7491c66cdf619f` |
 | Release | R1 (MVP) — FR-001 – FR-008, NFR-001 – NFR-012 |
 | Deferred | SSO/SAML, SCIM by DEC-010; payroll/attendance/recruitment by DEC-007 |
 
@@ -72,7 +72,7 @@ python3 scripts/export-pdf --root /path/to/peopleos-sdf --out /path/to/peopleos-
 
 PeopleOS is being built as code in a **separate repository** (`peopleos-be`, with `peopleos-fe` for the frontend). These documents record the engineering process; they do not contain the code.
 
-- The Implementation Plan statuses are real. Foundation (WI-001 – WI-004, WI-014) merged into `main` through PRs #1 – #6 on 2026-12-12; WI-005 (organisation administration), WI-006 (employee records, directory, self-service and history), WI-007 (workflow definition and versioning), WI-008 (request submission and ordered approval), WI-009 (request wiring), WI-010 (leave balances, requests and ledger) and WI-018 (employee change requests) merged on 2026-12-13. WI-011 (notifications), WI-012 (audit read) and WI-013 (dashboard) also merged on 2026-12-13. WI-015 (security limits), WI-016 (instrumentation) and WI-019 (leave-type administration) closed the backend on 2026-12-13. Eighteen of nineteen work items are `integrated`; only WI-017, the frontend, remains.
+- The Implementation Plan statuses are real. Foundation (WI-001 – WI-004, WI-014) merged into `main` through PRs #1 – #6 on 2026-12-12; WI-005 (organisation administration), WI-006 (employee records, directory, self-service and history), WI-007 (workflow definition and versioning), WI-008 (request submission and ordered approval), WI-009 (request wiring), WI-010 (leave balances, requests and ledger) and WI-018 (employee change requests) merged on 2026-12-13. WI-011 (notifications), WI-012 (audit read) and WI-013 (dashboard) also merged on 2026-12-13. WI-015 (security limits), WI-016 (instrumentation) and WI-019 (leave-type administration) closed the backend on 2026-12-13. WI-017 (frontend shell and the three approval-critical screens) merged in `peopleos-fe` on 2026-12-13. All nineteen work items are `integrated`.
 - The M3-exit DPP review was held on 2026-12-13, ahead of its 2026-12-29 target, and returned Go (DEC-023). Every remaining work item may start; the order is now technical dependency only.
 - Each pull request in the code repository carries its `WI-` and DPP IDs, following the Change Description template.
 - The Foundation build record is real: [BLD-001](06-build-record.md) records the checked revision and every result. The QE Handoff Package is still absent because no handoff has happened. [`illustrative/`](illustrative/) holds samples with invented build facts, kept to show what the documents look like; they are not a claim that anything was built.
