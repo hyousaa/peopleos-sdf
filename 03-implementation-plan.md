@@ -18,7 +18,7 @@ sdf_version: 0.3.0
 
 ## 1. Work items
 
-> **Status column:** real progress. Every item starts `planned` and moves to `in-progress`, `in-review` and `integrated` as its change is merged. WI-001 – WI-010, WI-014 and WI-018 are integrated; every remaining item may start because the M3 gate was held on 2026-12-13 ([Readiness Review](02-engineering-readiness-review.md) §4, DEC-023).
+> **Status column:** real progress. Every item starts `planned` and moves to `in-progress`, `in-review` and `integrated` as its change is merged. WI-001 – WI-014 and WI-018 are integrated; every remaining item may start because the M3 gate was held on 2026-12-13 ([Readiness Review](02-engineering-readiness-review.md) §4, DEC-023).
 
 > **Repository layout (ADR-0006):** WI-001 covers creating `peopleos-be` (renamed from `peopleos`) and the empty `peopleos-fe` repository; the Foundation code lives only in `peopleos-be`. WI-017 is the first work item that writes code in `peopleos-fe`.
 
@@ -36,6 +36,8 @@ sdf_version: 0.3.0
 
 > **WI-009 / WI-018 build record (2026-12-13):** employee change requests merged with the leave work. Allow-listed fields create an `employee_change` instance and apply only on final approval, writing `employee_changes` and an audit event that references the instance (AC-012.1-.4, AC-013.2). Status and salary are refused (BR-011).
 
+> **WI-011 / WI-012 / WI-013 build record (2026-12-13):** notifications, audit read and dashboard merged at `769b030` in `peopleos-be`. Notifications are delivered in the decision transaction to the approver, the requester on terminal status, and tenant-scope `employee:read` holders on an applied employee change, excluding the actor. `GET /audit-logs` requires `audit:read` and tenant scope; no write route exists. `GET /dashboard/summary` composes headcount, my pending approvals and request counts by permission, reusing the employee and request scopes.
+
 > **Independent review (2026-12-10):** PR #6 fixed the seven blocking findings — failed-login bookkeeping lost to transaction rollback, internal errors reported as 404, non-atomic reset-token use, missing roles in `GET /users`, duplicate email reported as 500, shared test database between suites, and cookie lifetime ignoring config. Deferred with owner: DB-level audit immutability to WI-012 (the runtime role is still the owner); cross-tenant email ambiguity needs a tenant-resolution decision from the DPP before changing the login contract; port-layer SQL cleanup belongs in an ADR-led refactor. Remaining optional findings are minor and tracked in the review record.
 
 | ID | Title | Type | Implements (DPP IDs) | Depends on | Status |
@@ -50,9 +52,9 @@ sdf_version: 0.3.0
 | WI-008 | Request submission, ordered approval, decision integrity | Feature | FR-005, US-014, US-015, US-016, US-017, US-018, AC-014.1, AC-014.2, AC-014.3, AC-015.1, AC-015.2, AC-016.1, AC-016.2, AC-016.3, AC-016.4, AC-016.5, AC-017.1, AC-017.2, AC-017.3, AC-018.1, AC-018.2, BR-014, BR-015, BR-016, BR-017, BR-018, BR-019, BR-020, BR-021, BR-022, BR-023, NFR-005, NFR-006, API-009, API-010, API-011, API-012, API-013, API-040 | WI-007 | integrated |
 | WI-009 | Request entry point and workflow wiring | Feature | FR-005, US-014, AC-014.1, AC-025.1, API-007, API-009 | WI-008 | integrated |
 | WI-010 | Leave: balances, ledger, requests, approval debit | Feature | FR-005, US-020, US-021, US-022, US-024, AC-020.1, AC-020.2, AC-021.1, AC-021.2, AC-021.3, AC-021.4, AC-021.5, AC-022.1, AC-022.2, AC-024.1, AC-024.2, BR-024, BR-025, BR-026, BR-027, BR-028, BR-029, BR-030, BR-031, NFR-005, API-014, API-015, API-041, API-042 | WI-006, WI-008 | integrated |
-| WI-011 | In-app notifications | Feature | FR-006, US-027, US-028, AC-027.1, AC-027.2, AC-028.1, AC-028.2, API-020, API-037 | WI-008 | planned |
-| WI-012 | Audit logging (append-only) and history views | Feature | FR-007, US-025, US-026, AC-025.1, AC-025.2, AC-025.3, AC-025.4, AC-026.1, AC-026.2, BR-012, NFR-010, ADR-0005, SR-007, API-016 | WI-002 | planned |
-| WI-013 | Role-aware dashboard and reporting | Feature | FR-008, US-029, US-030, US-031, AC-029.1, AC-029.2, AC-029.3, AC-030.1, AC-030.2, AC-031.1, AC-031.2, API-019 | WI-006, WI-008, WI-010 | planned |
+| WI-011 | In-app notifications | Feature | FR-006, US-027, US-028, AC-027.1, AC-027.2, AC-028.1, AC-028.2, API-020, API-037 | WI-008 | integrated |
+| WI-012 | Audit logging (append-only) and history views | Feature | FR-007, US-025, US-026, AC-025.1, AC-025.2, AC-025.3, AC-025.4, AC-026.1, AC-026.2, BR-012, NFR-010, ADR-0005, SR-007, API-016 | WI-002 | integrated |
+| WI-013 | Role-aware dashboard and reporting | Feature | FR-008, US-029, US-030, US-031, AC-029.1, AC-029.2, AC-029.3, AC-030.1, AC-030.2, AC-031.1, AC-031.2, API-019 | WI-006, WI-008, WI-010 | integrated |
 | WI-014 | Tenant isolation suite (CI gate) | Quality | NFR-003, BR-003, BR-004, BR-005, BR-006, MET-03, ADR-0003 | WI-004 | integrated |
 | WI-015 | Security controls: input validation, secrets, rate limiting | Security | SR-001, SR-002, SR-003, SR-004, SR-005, SR-006 | WI-003 | planned |
 | WI-016 | Instrumentation: events and monitoring | Instrumentation | EVT-001, EVT-002, EVT-003, EVT-004, EVT-005, EVT-006, EVT-007, EVT-008, EVT-009, EVT-010, EVT-011, EVT-012, MON-001, MON-002, MON-003, MON-004, MON-005, MON-006, NFR-009 | WI-008, WI-012 | planned |
@@ -135,23 +137,23 @@ Every in-scope Must acceptance criterion has an implementing work item.
 | AC-023.2 | WI-019 | planned |
 | AC-024.1 | WI-010 | integrated |
 | AC-024.2 | WI-010 | integrated |
-| AC-025.1 | WI-012 | planned |
-| AC-025.2 | WI-012 | planned |
-| AC-025.3 | WI-012 | planned |
-| AC-025.4 | WI-012 | planned |
-| AC-026.1 | WI-012 | planned |
-| AC-026.2 | WI-012 | planned |
-| AC-027.1 | WI-011 | planned |
-| AC-027.2 | WI-011 | planned |
-| AC-028.1 | WI-011 | planned |
-| AC-028.2 | WI-011 | planned |
-| AC-029.1 | WI-013 | planned |
-| AC-029.2 | WI-013 | planned |
-| AC-029.3 | WI-013 | planned |
-| AC-030.1 | WI-013 | planned |
-| AC-030.2 | WI-013 | planned |
-| AC-031.1 | WI-013 | planned |
-| AC-031.2 | WI-013 | planned |
+| AC-025.1 | WI-012 | integrated |
+| AC-025.2 | WI-012 | integrated |
+| AC-025.3 | WI-012 | integrated |
+| AC-025.4 | WI-012 | integrated |
+| AC-026.1 | WI-011 | integrated |
+| AC-026.2 | WI-011 | integrated |
+| AC-027.1 | WI-011 | integrated |
+| AC-027.2 | WI-011 | integrated |
+| AC-028.1 | WI-011 | integrated |
+| AC-028.2 | WI-011 | integrated |
+| AC-029.1 | WI-013 | integrated |
+| AC-029.2 | WI-013 | integrated |
+| AC-029.3 | WI-013 | integrated |
+| AC-030.1 | WI-013 | integrated |
+| AC-030.2 | WI-013 | integrated |
+| AC-031.1 | WI-013 | integrated |
+| AC-031.2 | WI-013 | integrated |
 
 ## 3. Sequencing
 
