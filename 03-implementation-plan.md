@@ -18,13 +18,15 @@ sdf_version: 0.3.0
 
 ## 1. Work items
 
-> **Status column:** real progress. Every item starts `planned` and moves to `in-progress`, `in-review` and `integrated` as its change is merged. WI-001 – WI-005 and WI-014 are integrated; every remaining item may start because the M3 gate was held on 2026-12-13 ([Readiness Review](02-engineering-readiness-review.md) §4, DEC-023).
+> **Status column:** real progress. Every item starts `planned` and moves to `in-progress`, `in-review` and `integrated` as its change is merged. WI-001 – WI-006 and WI-014 are integrated; every remaining item may start because the M3 gate was held on 2026-12-13 ([Readiness Review](02-engineering-readiness-review.md) §4, DEC-023).
 
 > **Repository layout (ADR-0006):** WI-001 covers creating `peopleos-be` (renamed from `peopleos`) and the empty `peopleos-fe` repository; the Foundation code lives only in `peopleos-be`. WI-017 is the first work item that writes code in `peopleos-fe`.
 
 > **Foundation build record (2026-12-12):** WI-001 – WI-004 and WI-014 merged into `main` through PRs [#1](https://github.com/hyousaa/peopleos-be/pull/1) – [#6](https://github.com/hyousaa/peopleos-be/pull/6). The `check` workflow passes on the merged tip, including build, unit, integration, isolation, lint, `govulncheck` and gitleaks. The Go directive is `1.27.5` so the CI toolchain carries the patched standard library.
 
 > **WI-005 build record (2026-12-13):** organisation administration merged into `main` at `4f2a449` in `peopleos-be`; the `check` run covers build, unit, integration, isolation, lint, `govulncheck` and gitleaks. Migration `0008` adds `departments.manager_employee_id` and the `organisation:read` permission (DEC-024). Integration tests prove uniqueness, tree depth, manager audit before/after and tenant scoping.
+
+> **WI-006 build record (2026-12-13):** employee records, directory, self-service and history merged at `1e7cb0f` in `peopleos-be`. Scoped reads (tenant, department, own) are enforced and proven by integration tests; AC-012 change requests are not part of this item (DEC-025).
 
 > **Independent review (2026-12-10):** PR #6 fixed the seven blocking findings — failed-login bookkeeping lost to transaction rollback, internal errors reported as 404, non-atomic reset-token use, missing roles in `GET /users`, duplicate email reported as 500, shared test database between suites, and cookie lifetime ignoring config. Deferred with owner: DB-level audit immutability to WI-012 (the runtime role is still the owner); cross-tenant email ambiguity needs a tenant-resolution decision from the DPP before changing the login contract; port-layer SQL cleanup belongs in an ADR-led refactor. Remaining optional findings are minor and tracked in the review record.
 
@@ -35,7 +37,7 @@ sdf_version: 0.3.0
 | WI-003 | Authentication: login, session, password reset | Feature | FR-001, US-001, AC-001.1, AC-001.2, AC-001.3, AC-001.4, NFR-001, API-001, API-002, API-003, API-029, API-030, ADR-0002 | WI-002 | integrated |
 | WI-004 | RBAC: roles, permissions, tenant users, scopes | Feature | FR-002, US-002, US-003, US-004, AC-002.1, AC-002.2, AC-002.3, AC-003.1, AC-003.2, AC-004.1, AC-004.2, AC-004.3, NFR-002, API-021, API-022, API-023, API-024, API-025, API-026, API-027, API-028, ADR-0003 | WI-003 | integrated |
 | WI-005 | Organisation: departments, positions, hierarchy | Feature | FR-003, US-005, US-006, US-007, US-008, AC-005.1, AC-005.2, AC-005.3, AC-005.4, AC-006.1, AC-006.2, AC-007.1, AC-007.2, AC-008.1, AC-008.2, API-008, API-031, API-032, API-033, API-034, API-035, API-036 | WI-002, WI-004 | integrated |
-| WI-006 | Employee records, self-service and change history | Feature | FR-004, US-009, US-010, US-011, US-012, US-013, AC-009.1, AC-009.2, AC-009.3, AC-010.1, AC-010.2, AC-011.1, AC-011.2, AC-012.1, AC-012.2, AC-012.3, AC-012.4, AC-013.1, AC-013.2, BR-007, BR-008, BR-009, BR-010, BR-011, BR-013, API-004, API-005, API-006, API-007 | WI-005 | planned |
+| WI-006 | Employee records, directory, self-service and history | Feature | FR-004, US-009, US-010, US-011, US-013, AC-009.1, AC-009.2, AC-009.3, AC-010.1, AC-010.2, AC-011.1, AC-011.2, AC-013.1, AC-013.2, BR-007, BR-008, BR-009, BR-012, BR-013, API-004, API-005, API-006, API-038 | WI-005 | integrated |
 | WI-007 | Workflow definition and versioning engine | Feature | FR-005, US-019, AC-019.1, AC-019.2, AC-019.3, AC-019.4, ADR-0004, API-017, API-018 | WI-002, WI-004 | planned |
 | WI-008 | Request submission, ordered approval, decision integrity | Feature | FR-005, US-014, US-015, US-016, US-017, US-018, AC-014.1, AC-014.2, AC-014.3, AC-015.1, AC-015.2, AC-016.1, AC-016.2, AC-016.3, AC-016.4, AC-016.5, AC-017.1, AC-017.2, AC-017.3, AC-018.1, AC-018.2, BR-014, BR-015, BR-016, BR-017, BR-018, BR-019, BR-020, BR-021, BR-022, BR-023, NFR-005, NFR-006, API-009, API-010, API-011, API-012, API-013 | WI-007 | planned |
 | WI-009 | Request entry point and workflow wiring | Feature | FR-005, US-014, AC-014.1, AC-025.1, API-009 | WI-008 | planned |
@@ -47,6 +49,7 @@ sdf_version: 0.3.0
 | WI-015 | Security controls: input validation, secrets, rate limiting | Security | SR-001, SR-002, SR-003, SR-004, SR-005, SR-006 | WI-003 | planned |
 | WI-016 | Instrumentation: events and monitoring | Instrumentation | EVT-001, EVT-002, EVT-003, EVT-004, EVT-005, EVT-006, EVT-007, EVT-008, EVT-009, EVT-010, EVT-011, EVT-012, MON-001, MON-002, MON-003, MON-004, MON-005, MON-006, NFR-009 | WI-008, WI-012 | planned |
 | WI-017 | Frontend shell and the three approval-critical screens | Feature | FR-004, FR-005, US-012, US-016, US-019, UF-02, UF-03, UF-04, S-05, S-06, S-07, AC-012.1, AC-016.1, AC-019.1, NFR-011, NFR-012 | WI-008, WI-010 | planned |
+| WI-018 | Employee change requests through the workflow engine | Feature | FR-004, US-012, AC-012.1, AC-012.2, AC-012.3, AC-012.4, BR-010, BR-011, API-007 | WI-008 | planned |
 
 > Type is **Feature**, **Enabling**, **Instrumentation**, **Security** or **Quality** per the SDF rule. Every Feature item cites at least one `FR-` or `US-`; Quality and Security items cite the `NFR-` or `SR-` they satisfy.
 
@@ -85,10 +88,10 @@ Every in-scope Must acceptance criterion has an implementing work item.
 | AC-010.2 | WI-006 | planned |
 | AC-011.1 | WI-006 | planned |
 | AC-011.2 | WI-006 | planned |
-| AC-012.1 | WI-006 | planned |
-| AC-012.2 | WI-006 | planned |
-| AC-012.3 | WI-006 | planned |
-| AC-012.4 | WI-006 | planned |
+| AC-012.1 | WI-018 | planned |
+| AC-012.2 | WI-018 | planned |
+| AC-012.3 | WI-018 | planned |
+| AC-012.4 | WI-018 | planned |
 | AC-013.1 | WI-006 | planned |
 | AC-013.2 | WI-006 | planned |
 | AC-014.1 | WI-009 | planned |
@@ -162,6 +165,7 @@ flowchart LR
   WI-012 --> WI-016
   WI-008 --> WI-017
   WI-010 --> WI-017
+  WI-008 --> WI-018
 ```
 
 Risk first: identity and tenant isolation (WI-003, WI-004, WI-014) precede the workflow engine (WI-007, WI-008), because the approval-integrity claim (MET-07) depends on both the tenant boundary and the concurrency guard being right.
