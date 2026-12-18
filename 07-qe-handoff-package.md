@@ -124,11 +124,11 @@ Integrated areas and their evidence: auth/tenant/RBAC and isolation (backend int
 
 | # | Journey | State |
 |---|---|---|
-| J1 | Login as administrator, manager and employee | Spec written; e2e job not completed |
-| J2 | Onboarding request with two-level approval | Spec written; e2e job not completed |
-| J3 | Employee change request applied through approval | Spec written; e2e job not completed |
-| J4 | Leave approved with exactly one balance debit | Spec written; e2e job not completed |
-| J5 | Auditor reconstructs an approval chain | Spec written; e2e job not completed |
+| J1 | Login as administrator, manager and employee | Pass (local and CI e2e `50308086190`) |
+| J2 | Onboarding request with two-level approval | Pass (local and CI e2e `50308086190`) |
+| J3 | Employee change request applied through approval | Pass (local and CI e2e `50308086190`) |
+| J4 | Leave approved with exactly one balance debit | Pass (local and CI e2e `50308086190`) |
+| J5 | Auditor reconstructs an approval chain | Pass (local and CI e2e `50308086190`) |
 
 The Playwright journey job against the compose stack is the remaining automation; until it exists, these are executed by hand and recorded in the release plan evidence table.
 
@@ -153,4 +153,4 @@ The Playwright journey job against the compose stack is the remaining automation
 - [x] Build, revisions and environment are recorded.
 - [x] Integrated areas cite evidence.
 - [x] Known limits are stated, not implied.
-- [ ] Every journey has an automated or recorded manual result. (Open until the journey job or a manual run exists.)
+- [x] Every journey has an automated or recorded manual result (eight Playwright tests green locally and in CI run `50308086190`).
