@@ -59,7 +59,7 @@ python3 scripts/sdf-check --project ../peopleOS/peopleos-sdf --dpp ../peopleOS/p
 python3 scripts/check-ai-docs
 ```
 
-Expected: `sdf-check: project mode, 7 identifier documents and 22 documents link-checked` then `0 error(s), 0 warning(s)`, and `check-ai-docs: 1 AGENTS.md, 8 prompts, 4 skills, 0 error(s)`. Verified from a clean clone on 2026-12-19.
+Expected: `sdf-check: project mode, 7 identifier documents and 37 documents link-checked` then `0 error(s), 0 warning(s)`, and `check-ai-docs: 3 AGENTS.md, 8 prompts, 4 skills, 0 error(s)`. Verified from a clean clone on 2026-12-19.
 
 Project mode checks that every `WI-`/`EQ-`/`BLD-` is defined once and referenced consistently, every Feature work item cites a DPP story, every in-scope Must acceptance criterion has a work item, and every cited DPP identifier exists in the pinned DPP.
 
