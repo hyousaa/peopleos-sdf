@@ -4,7 +4,7 @@ title: Engineering Intake Manifest — PeopleOS R1
 type: project-document
 framework_type: template
 status: draft
-version: 1.16.0
+version: 1.17.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [prd, planning-readiness-review]
@@ -21,9 +21,9 @@ sdf_version: 0.3.0
 | Field | Value |
 |---|---|
 | DPP repository | [hyousaa/peopleos-dpp](https://github.com/hyousaa/peopleos-dpp) |
-| Tag or commit pinned | `32bee9d5385964b6f35e58ff9d33744ecfb7474b` |
+| Tag or commit pinned | `bc77a397521c202ae54afe05be79171160c2e81e` |
 | Date pinned | 2026-12-13 |
-| Pin change | `23a3087` → `61993e2` for DEC-013 (dated M3-exit gate review), DEC-014 (wireframe build reference) and DEC-015 (privacy deferral); `61993e2` → `94cef13` for the dated open questions and the closed readiness criterion; `94cef13` → `ee4ad99` for DEC-016 – DEC-022, the tenant slug, the optional login tenant parameter and the readiness items moved to Pass; `ee4ad99` → `cd3fd44` for DEC-023 (M3 review held), DEC-024 (department manager and organisation:read) and the API-008 tree endpoint; `cd3fd44` → `23aa805` for DEC-025 (employee change requests split to WI-018) and API-038; `23aa805` → `605bd86` for DEC-026 (workflow configuration surface, API-039 and the three approver rule kinds); `605bd86` → `cae4d5c` for DEC-027 (submission transitions, approver resolution, self-approval refusal, structural payload validation and API-040); `cae4d5c` → `75131a8` for DEC-028 – DEC-030 (leave working days and lazy balances, named Leave workflow, approval effects) and API-041/API-042; `75131a8` → `77c8cae` for DEC-031 – DEC-033 (notification delivery, audit read scope, dashboard composition); `77c8cae` → `b7d3c7e` for DEC-034 – DEC-036 (abuse limits, instrumentation, leave-type administration) and API-043 – API-046; `b7d3c7e` → `a553feb` for DEC-037 – DEC-039 (frontend architecture, cookie auth, WI-017 scope); `a553feb` → `d0f7abd` for DEC-040 – DEC-042 (one-command demo stack, remaining screens, scripted journeys); `d0f7abd` → `d846890` for DEC-043 – DEC-045 (demo dataset, evidence state); `d846890` → `ff91e8a` for DEC-046 – DEC-048 (native harness, Go smoke, Go decision) and the recorded M8 evidence; `ff91e8a` → `32bee9d` for DEC-049 – DEC-051 (runtime container path, read-only roles, notifications UI) and API-047 |
+| Pin change | `23a3087` → `61993e2` for DEC-013 (dated M3-exit gate review), DEC-014 (wireframe build reference) and DEC-015 (privacy deferral); `61993e2` → `94cef13` for the dated open questions and the closed readiness criterion; `94cef13` → `ee4ad99` for DEC-016 – DEC-022, the tenant slug, the optional login tenant parameter and the readiness items moved to Pass; `ee4ad99` → `cd3fd44` for DEC-023 (M3 review held), DEC-024 (department manager and organisation:read) and the API-008 tree endpoint; `cd3fd44` → `23aa805` for DEC-025 (employee change requests split to WI-018) and API-038; `23aa805` → `605bd86` for DEC-026 (workflow configuration surface, API-039 and the three approver rule kinds); `605bd86` → `cae4d5c` for DEC-027 (submission transitions, approver resolution, self-approval refusal, structural payload validation and API-040); `cae4d5c` → `75131a8` for DEC-028 – DEC-030 (leave working days and lazy balances, named Leave workflow, approval effects) and API-041/API-042; `75131a8` → `77c8cae` for DEC-031 – DEC-033 (notification delivery, audit read scope, dashboard composition); `77c8cae` → `b7d3c7e` for DEC-034 – DEC-036 (abuse limits, instrumentation, leave-type administration) and API-043 – API-046; `b7d3c7e` → `a553feb` for DEC-037 – DEC-039 (frontend architecture, cookie auth, WI-017 scope); `a553feb` → `d0f7abd` for DEC-040 – DEC-042 (one-command demo stack, remaining screens, scripted journeys); `d0f7abd` → `d846890` for DEC-043 – DEC-045 (demo dataset, evidence state); `d846890` → `ff91e8a` for DEC-046 – DEC-048 (native harness, Go smoke, Go decision) and the recorded M8 evidence; `ff91e8a` → `32bee9d` for DEC-049 – DEC-051 (runtime container path, read-only roles, notifications UI) and API-047; `32bee9d` → `bc77a39` for DEC-052 – DEC-054 (release tagging, portfolio assets, release notes) |
 | Project manifest used | `00-foundation/project-manifest.yaml` |
 | Profile (DPP) | enterprise |
 
@@ -73,7 +73,7 @@ All eight functional requirements are in scope for MVP because the demo journey 
 
 ## Completion Criteria
 
-- [x] The DPP source is pinned to an immutable reference (commit `32bee9d`).
+- [x] The DPP source is pinned to an immutable reference (commit `bc77a39`).
 - [x] Scope is listed as DPP IDs, with deferred items named (DEC-007, DEC-010).
 - [x] Every needed document is registered with its status and version.
 - [x] Every gap has an `EQ-`, an owner and a due date.

@@ -71,7 +71,7 @@ From a clean state, following the [Baseline Setup Record](05-baseline-setup-reco
 | Field | Value |
 |---|---|
 | ID | BLD-002 |
-| Date and builder | 2026-12-13, engineering lead (solo project, RISK-07) |
+| Date and builder | 2026-12-13, engineering lead (solo project, RISK-07); tagged `v1.0.0` on 2026-12-19 |
 | Source revisions | `9b93d23` in `peopleos-be`; `d26f3fb` in `peopleos-fe`; DPP pin `32bee9d` |
 | Scope | Full R1: WI-001 – WI-019, including notifications, audit read, dashboard, security limits, instrumentation, leave-type administration and the frontend |
 | Build environment | Backend: Go 1.27.5, PostgreSQL 16, golangci-lint 2.15.0 in CI. Frontend: Node 20, Vite 5, TypeScript 5. Images built with Docker. |

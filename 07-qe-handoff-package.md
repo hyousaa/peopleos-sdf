@@ -20,7 +20,7 @@ sdf_version: 0.3.0
 
 | Field | Value |
 |---|---|
-| Build record | [BLD-002](06-build-record.md) |
+| Build record | [BLD-002](06-build-record.md), tag `v1.0.0` |
 | Backend revision | `b21d7842ee392fa8671d1570813443590d7fee82` (`peopleos-be`) |
 | Frontend revision | `d1a367fba39de5a37d95120b25846d7ece6063a9` (`peopleos-fe`) |
 | DPP pin | `d0f7abd93d6dd9b79b7e187563ec9d69c25b5b83` |

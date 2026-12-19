@@ -14,7 +14,7 @@ Engineering builds from an immutable DPP reference:
 | | |
 |---|---|
 | DPP repository | [hyousaa/peopleos-dpp](https://github.com/hyousaa/peopleos-dpp) |
-| Pinned commit | `32bee9d5385964b6f35e58ff9d33744ecfb7474b` |
+| Pinned commit | `bc77a397521c202ae54afe05be79171160c2e81e` |
 | Release | R1 (MVP) — FR-001 – FR-008, NFR-001 – NFR-012 |
 | Deferred | SSO/SAML, SCIM by DEC-010; payroll/attendance/recruitment by DEC-007 |
 
@@ -28,7 +28,7 @@ Engineering builds from an immutable DPP reference:
 | 4 | [Engineering Query Log](04-engineering-query-log.md) | All | Questions, conflicts and gaps sent to DPP owners (`EQ-`) |
 | 5 | [Baseline Setup Record](05-baseline-setup-record.md) | Baseline | Repository, standards, environment, configuration, build and checks |
 | — | Change Descriptions | Implement, Review | One per change, as the pull request description in the code repository |
-| 6 | [Build Record](06-build-record.md) | Build | BLD-001: the reproducible Foundation build and its check results. An *illustrative* sample also exists in [`illustrative/`](illustrative/) |
+| 6 | [Build Record](06-build-record.md) | Build | BLD-001 (Foundation) and BLD-002 (R1 demonstration build), with the recorded checks, journeys, performance and restore rehearsal |
 | 7 | [QE Handoff Package](07-qe-handoff-package.md) | Handoff | R1 handoff: build under test, integrated areas, the five journeys and the known limits |
 
 `coding-conventions.md`, `git-workflow.md`, `review-standard.md`, `configuration-management.md`, `engineering-security.md`, `engineering-documentation.md` and the `checklists/` are the SDF standards adopted as-is by the [Baseline Setup Record](05-baseline-setup-record.md).
@@ -44,6 +44,10 @@ The chain from a DPP requirement to a QE handoff, shown with the illustrative sa
 5. **Build** — [BLD-001](illustrative/07-build-record.md).
 6. **Handoff** — [QE Handoff Package](illustrative/08-qe-handoff-package.md) lists AC-016.5 as integrated so QE can run TS-010.
 
+## Screens
+
+Generated from the running demo (`assets/screens/`): login, pending approvals, request detail, workflow configuration, dashboard, employees, leave, audit, roles and notifications. Filenames state the screen and role; they are evidence of the demonstrated UI, not marketing renders.
+
 ## Verify
 
 SDF ships `sdf-check` (Python 3.8+, standard library only). Clone the framework at the adopted commit, then run it in project mode against this folder and the pinned DPP:
@@ -54,7 +58,7 @@ cd ~/Projects/sdf && git checkout b95c318
 python3 scripts/sdf-check --project ../peopleOS/peopleos-sdf --dpp ../peopleOS/peopleos-dpp
 ```
 
-Expected: `sdf-check: project mode, 6 identifier documents and 21 documents link-checked` then `0 error(s), 0 warning(s)`. Verified from a clean clone on 2026-12-13.
+Expected: `sdf-check: project mode, 7 identifier documents and 22 documents link-checked` then `0 error(s), 0 warning(s)`. Verified from a clean clone on 2026-12-19.
 
 Project mode checks that every `WI-`/`EQ-`/`BLD-` is defined once and referenced consistently, every Feature work item cites a DPP story, every in-scope Must acceptance criterion has a work item, and every cited DPP identifier exists in the pinned DPP.
 
@@ -75,7 +79,7 @@ PeopleOS is being built as code in a **separate repository** (`peopleos-be`, wit
 - The Implementation Plan statuses are real. Foundation (WI-001 – WI-004, WI-014) merged into `main` through PRs #1 – #6 on 2026-12-12; WI-005 (organisation administration), WI-006 (employee records, directory, self-service and history), WI-007 (workflow definition and versioning), WI-008 (request submission and ordered approval), WI-009 (request wiring), WI-010 (leave balances, requests and ledger) and WI-018 (employee change requests) merged on 2026-12-13. WI-011 (notifications), WI-012 (audit read) and WI-013 (dashboard) also merged on 2026-12-13. WI-015 (security limits), WI-016 (instrumentation) and WI-019 (leave-type administration) closed the backend on 2026-12-13. WI-017 (frontend shell and the three approval-critical screens) merged in `peopleos-fe` on 2026-12-13. All nineteen work items are `integrated`. M8 evidence is recorded: the native one-command demo, eight Playwright journeys, axe checks, the Go performance smoke and the restore rehearsal passed; go/no-go is Go (demonstration release); the runtime-image container path also ran end to end, and the roles matrix plus notifications bell are in the UI.
 - The M3-exit DPP review was held on 2026-12-13, ahead of its 2026-12-29 target, and returned Go (DEC-023). Every remaining work item may start; the order is now technical dependency only.
 - Each pull request in the code repository carries its `WI-` and DPP IDs, following the Change Description template.
-- The Foundation build record is real: [BLD-001](06-build-record.md) records the checked revision and every result. The QE Handoff Package is still absent because no handoff has happened. [`illustrative/`](illustrative/) holds samples with invented build facts, kept to show what the documents look like; they are not a claim that anything was built.
+- BLD-002 records the R1 demonstration build, and the [QE Handoff Package](07-qe-handoff-package.md) is present with the five journeys and the known limits. [`illustrative/`](illustrative/) still holds samples with invented build facts, kept to show shape only; they are not a claim that anything was built.
 
 ## Limits, stated honestly
 
