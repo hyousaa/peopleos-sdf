@@ -124,11 +124,11 @@ Integrated areas and their evidence: auth/tenant/RBAC and isolation (backend int
 
 | # | Journey | State |
 |---|---|---|
-| J1 | Login as administrator, manager and employee | Pass (local and CI e2e `50308086190`) |
-| J2 | Onboarding request with two-level approval | Pass (local and CI e2e `50308086190`) |
-| J3 | Employee change request applied through approval | Pass (local and CI e2e `50308086190`) |
-| J4 | Leave approved with exactly one balance debit | Pass (local and CI e2e `50308086190`) |
-| J5 | Auditor reconstructs an approval chain | Pass (local and CI e2e `50308086190`) |
+| J1 | Login as administrator, manager and employee | Pass (local, container and CI e2e) |
+| J2 | Onboarding request with two-level approval | Pass (local, container and CI e2e) |
+| J3 | Employee change request applied through approval | Pass (local, container and CI e2e) |
+| J4 | Leave approved with exactly one balance debit | Pass (local, container and CI e2e) |
+| J5 | Auditor reconstructs an approval chain | Pass (local, container and CI e2e) |
 
 The Playwright journey job against the compose stack is the remaining automation; until it exists, these are executed by hand and recorded in the release plan evidence table.
 

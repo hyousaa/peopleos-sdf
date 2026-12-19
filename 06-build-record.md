@@ -72,7 +72,7 @@ From a clean state, following the [Baseline Setup Record](05-baseline-setup-reco
 |---|---|
 | ID | BLD-002 |
 | Date and builder | 2026-12-13, engineering lead (solo project, RISK-07) |
-| Source revisions | `1105903` in `peopleos-be`; `2d4e24e` in `peopleos-fe`; DPP pin `ff91e8a` |
+| Source revisions | `9b93d23` in `peopleos-be`; `d26f3fb` in `peopleos-fe`; DPP pin `32bee9d` |
 | Scope | Full R1: WI-001 – WI-019, including notifications, audit read, dashboard, security limits, instrumentation, leave-type administration and the frontend |
 | Build environment | Backend: Go 1.27.5, PostgreSQL 16, golangci-lint 2.15.0 in CI. Frontend: Node 20, Vite 5, TypeScript 5. Images built with Docker. |
 | Artefacts | `peopleos-api` image (multi-stage, distroless runtime) and `peopleos-web` image (nginx plus static assets). Both built by CI, not published. |
@@ -81,13 +81,13 @@ From a clean state, following the [Baseline Setup Record](05-baseline-setup-reco
 
 | Check | Result | Evidence |
 |---|---|---|
-| Backend `check` | Pass | CI run `50307912799`: build, unit, integration, isolation, lint, `govulncheck`, gitleaks, image build |
-| Frontend `check` | Pass | CI run `50308086190` job `check`: `tsc --noEmit`, ESLint, 14 Vitest tests, production build, image build |
+| Backend `check` | Pass | CI run `50434420762`: build, unit, integration, isolation, lint, `govulncheck`, gitleaks, image build |
+| Frontend `check` | Pass | CI run `50434424933` job `check`: `tsc --noEmit`, ESLint, 14 Vitest tests, production build, image build |
 | One-command demo (native) | Pass | `scripts/demo.sh` (DEC-046): Postgres container, Go binaries, built web via `vite preview`; `/readyz` and proxy login 200 |
-| Demo journeys and axe | Pass | Eight Playwright tests green locally and in CI run `50308086190` job `e2e`; axe no serious/critical violations on login and approvals |
+| Demo journeys and axe | Pass | Eight Playwright tests green locally, against the container stack and in CI run `50434424933` job `e2e`; axe no serious/critical violations on login and approvals. The leave journey also asserts an unread notification and marks it read |
 | Performance smoke | Pass | Go smoke: 6000 requests at 50 rps for 2 minutes, 0 errors, p95 2 ms |
 | Restore rehearsal | Pass | Dump before mutation, restore into `peopleos_restore`: counts matched (6/34/4); readyz and login 200 |
-| Container `docker compose` path | **Not proven** | Images build in CI; local/CI end-to-end run not completed. The native path is the rehearsed environment |
+| Container `docker compose` path | Pass | `make demo-container` (DEC-049, runtime images) started the stack in 14 s; `/readyz` and proxy login 200; eight journeys green against it |
 | Documentation checks | Pass | `sdf-check`: 0 errors, 0 warnings |
 
 ## Known limits
@@ -100,7 +100,6 @@ From a clean state, following the [Baseline Setup Record](05-baseline-setup-reco
 
 ## Open evidence
 
-- Container `docker compose` path end to end (images build; never pulled together).
 - External dashboards and alert wiring (MON-001 – MON-006 remain documented).
 - No independent reviewer or full accessibility audit; both remain stated limits.
 
