@@ -4,7 +4,7 @@ title: Baseline Setup Record — PeopleOS
 type: project-document
 framework_type: template
 status: draft
-version: 1.2.0
+version: 1.3.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [technology-stack, architecture-overview, working-agreements]
@@ -31,7 +31,7 @@ sdf_version: 0.3.0
 | SDF source | Value |
 |---|---|
 | SDF repository | https://github.com/RakhaYandra/sdf |
-| SDF version or commit adopted | 0.3.0 (commit `b95c318`, `main` at 2026-12-07). Re-pinned from `698c99d`, which no longer resolves on the remote (history rewritten); `sdf-check --project` passes against this commit |
+| SDF version or commit adopted | 0.3.0 at commit `dc904a6` (`main` at 2026-12-19). Re-pinned from `b95c318` for the AGENTS navigation, prompts, skills and `check-ai-docs`; the project carries local prompt/skill copies with project-relative links |
 
 | Standard | Adopted as is / adapted | Deviations |
 |---|---|---|

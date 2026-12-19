@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Validate SDF AI documentation: AGENTS.md hierarchy/links, prompt structure and SKILL.md format."""
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REQUIRED_ROOT_SECTIONS = [
+    "Repository purpose",
+    "Architectural responsibilities",
+    "Directory structure",
+    "Important documentation references",
+    "Applicable skills and prompts",
+    "Workflow navigation",
+    "Engineering constraints",
+    "Context loading strategy",
+]
+PROMPT_SECTIONS = [
+    "Role",
+    "Objective",
+    "Required context",
+    "Inputs",
+    "Instructions",
+    "Constraints",
+    "Expected output",
+    "Validation criteria",
+]
+SKILL_SECTIONS = [
+    "Purpose",
+    "When to use",
+    "Required inputs",
+    "Execution procedure",
+    "Applicable standards",
+    "Expected outputs",
+    "Validation criteria",
+    "References",
+]
+SKIP_DIRS = {".git", ".github", "exports", ".commandcode", "node_modules", "__pycache__"}
+LINK_RE = re.compile(r"(?<!\!)\[[^\]]*\]\(([^)\s]+)\)")
+FENCE_RE = re.compile(r"^```.*?^```", re.S | re.M)
+FM_RE = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+
+
+def read(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def has_section(text, name):
+    return re.search(rf"^## {re.escape(name)}\s*$", text, re.M) is not None
+
+
+def frontmatter(text):
+    match = FM_RE.match(text)
+    if not match:
+        return {}
+    fields = {}
+    for line in match.group(1).splitlines():
+        if ":" in line:
+            key, value = line.split(":", 1)
+            fields[key.strip()] = value.strip().strip("\"'")
+    return fields
+
+
+def walk_agents():
+    found = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".")]
+        if "AGENTS.md" in filenames:
+            found.append(os.path.join(dirpath, "AGENTS.md"))
+    return sorted(found)
+
+
+def check_links(path, errors):
+    text = FENCE_RE.sub("", read(path))
+    rel = os.path.relpath(path, ROOT)
+    for target in LINK_RE.findall(text):
+        if re.match(r"^(https?:|mailto:|#)", target):
+            continue
+        local = target.split("#", 1)[0]
+        if not local:
+            continue
+        resolved = os.path.normpath(os.path.join(os.path.dirname(path), local))
+        if not os.path.exists(resolved):
+            errors.append(f"{rel}: broken link {target}")
+
+
+def main():
+    errors = []
+    root_file = os.path.join(ROOT, "AGENTS.md")
+    if not os.path.exists(root_file):
+        errors.append("AGENTS.md: missing at repository root")
+    else:
+        text = read(root_file)
+        for section in REQUIRED_ROOT_SECTIONS:
+            if not has_section(text, section):
+                errors.append(f"AGENTS.md: missing '## {section}' section")
+        for expected in ("prompts/AGENTS.md", "skills/AGENTS.md"):
+            if expected not in text:
+                errors.append(f"AGENTS.md: does not reference {expected}")
+
+    agents = walk_agents()
+    for path in agents:
+        if path == root_file:
+            continue
+        rel = os.path.relpath(path, ROOT)
+        current = os.path.dirname(path)
+        has_parent = False
+        while os.path.abspath(current) != os.path.abspath(ROOT):
+            current = os.path.dirname(current)
+            if os.path.exists(os.path.join(current, "AGENTS.md")):
+                has_parent = True
+                break
+        if not has_parent:
+            errors.append(f"{rel}: no parent AGENTS.md in the hierarchy")
+        check_links(path, errors)
+
+    prompt_dir = os.path.join(ROOT, "prompts")
+    prompt_catalog = os.path.join(prompt_dir, "AGENTS.md")
+    prompt_index = read(prompt_catalog) if os.path.exists(prompt_catalog) else ""
+    prompt_files = sorted(
+        p for p in os.listdir(prompt_dir)
+        if p.endswith(".md") and p != "AGENTS.md"
+    ) if os.path.isdir(prompt_dir) else []
+    if os.path.isdir(prompt_dir) and not os.path.exists(prompt_catalog):
+        errors.append("prompts/AGENTS.md: missing")
+    if os.path.exists(prompt_catalog):
+        check_links(prompt_catalog, errors)
+    for name in prompt_files:
+        path = os.path.join(prompt_dir, name)
+        text = read(path)
+        fm = frontmatter(text)
+        for field in ("id", "title", "type", "status", "version"):
+            if field not in fm:
+                errors.append(f"prompts/{name}: missing frontmatter field '{field}'")
+        if fm.get("type") and fm["type"] != "prompt":
+            errors.append(f"prompts/{name}: type must be 'prompt'")
+        for section in PROMPT_SECTIONS:
+            if not has_section(text, section):
+                errors.append(f"prompts/{name}: missing '## {section}' section")
+        if name not in prompt_index:
+            errors.append(f"prompts/AGENTS.md: does not list {name}")
+        check_links(path, errors)
+
+    skills_dir = os.path.join(ROOT, "skills")
+    skill_catalog = os.path.join(skills_dir, "AGENTS.md")
+    skill_index = read(skill_catalog) if os.path.exists(skill_catalog) else ""
+    if os.path.isdir(skills_dir) and not os.path.exists(skill_catalog):
+        errors.append("skills/AGENTS.md: missing")
+    if os.path.exists(skill_catalog):
+        check_links(skill_catalog, errors)
+    skill_dirs = sorted(
+        d for d in os.listdir(skills_dir)
+        if os.path.isdir(os.path.join(skills_dir, d))
+    ) if os.path.isdir(skills_dir) else []
+    for skill in skill_dirs:
+        path = os.path.join(skills_dir, skill, "SKILL.md")
+        if not os.path.exists(path):
+            errors.append(f"skills/{skill}/SKILL.md: missing")
+            continue
+        text = read(path)
+        fm = frontmatter(text)
+        for field in ("name", "description"):
+            if field not in fm:
+                errors.append(f"skills/{skill}/SKILL.md: missing frontmatter field '{field}'")
+        if fm.get("name") and fm["name"] != skill:
+            errors.append(f"skills/{skill}/SKILL.md: name '{fm['name']}' does not match directory")
+        for section in SKILL_SECTIONS:
+            if not has_section(text, section):
+                errors.append(f"skills/{skill}/SKILL.md: missing '## {section}' section")
+        if f"{skill}/SKILL.md" not in skill_index:
+            errors.append(f"skills/AGENTS.md: does not list {skill}/SKILL.md")
+        check_links(path, errors)
+
+    for line in errors:
+        print(f"ERROR   {line}")
+    print(f"check-ai-docs: {len(agents)} AGENTS.md, {len(prompt_files)} prompts, {len(skill_dirs)} skills, {len(errors)} error(s)")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

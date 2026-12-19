@@ -147,3 +147,22 @@ From a clean state, following the [Baseline Setup Record](05-baseline-setup-reco
 | Tenant isolation | Pass | Two tenants with the same email: 409 ambiguous, 401 wrong slug, 404 cross-tenant employee, forged tenant query ignored, audit scoped |
 | Pre-chain visibility | Pass | `verify` on the demo: `checked 39, unchained 0`; after one raw insert `unchained 1`; after cleanup `0` |
 | Performance baseline | Pass | `make perf`: 3000 requests at 50 rps for 60 s, 0 errors, p95 1 ms on the demo host |
+
+
+---
+
+## Framework alignment addendum (2026-12-19)
+
+| Field | Value |
+|---|---|
+| Scope | Adopt DPP `9b5b33f` navigation and prototype (DEC-063), adopt SDF `dc904a6` AGENTS/prompts/skills (DEC-064), move the DPP pin (DEC-065) |
+| Revisions | DPP `4c4e0cd`; SDF documents only — no backend or frontend change |
+| Tag | `v1.3.0` |
+
+| Check | Result | Evidence |
+|---|---|---|
+| DPP AGENTS validation | Pass | Upstream `check-agents`: 2 AGENTS.md files, 0 errors |
+| DPP links and metadata | Pass | Upstream `check-links` and `validate-metadata`: 0 errors, 0 warnings each |
+| SDF project check | Pass | `sdf-check --project`: 7 identifier documents, 37 documents link-checked, 0 errors, 0 warnings |
+| AI documentation check | Pass | `check-ai-docs`: 3 AGENTS.md, 8 prompts, 4 skills, 0 errors |
+| Prototype browser check | Pass | No page errors or external requests; keyboard activation of the approval action; 480 px viewport shows no horizontal overflow |
