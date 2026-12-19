@@ -20,10 +20,10 @@ sdf_version: 0.3.0
 
 | Field | Value |
 |---|---|
-| Build record | [BLD-002](06-build-record.md), tag `v1.0.0` |
-| Backend revision | `b21d7842ee392fa8671d1570813443590d7fee82` (`peopleos-be`) |
-| Frontend revision | `d1a367fba39de5a37d95120b25846d7ece6063a9` (`peopleos-fe`) |
-| DPP pin | `d0f7abd93d6dd9b79b7e187563ec9d69c25b5b83` |
+| Build record | [BLD-002](06-build-record.md), tag `v1.2.0` |
+| Backend revision | `1a39af9c80a8d8ea068a0648a5118d773ea1c75e` (`peopleos-be`) |
+| Frontend revision | `a7e99017d3c74a2eb0bb963e80bc2f5fc24678b6` (`peopleos-fe`) |
+| DPP pin | `4e7cf1f5d17f1db17abe7a3696d66f96b5a79e04` |
 | Environment | One `docker compose` stack: db, migrate, seed, api, web on `http://localhost:8080` |
 | Credentials | Seeded demo users (`admin@`, `manager@`, `employee@acme.test`) with the operator-supplied `SEED_PASSWORD` |
 
@@ -118,7 +118,7 @@ Every in-scope acceptance criterion and the work item that integrated it. "Integ
 | AC-031.1 | WI-013 | integrated |
 | AC-031.2 | WI-013 | integrated |
 
-Integrated areas and their evidence: auth/tenant/RBAC and isolation (backend integration + isolation suites), organisation and employees (integration tests), workflow configuration and ordered approval (integration tests incl. single-decision guard), leave ledger debit/reversal, change requests with before/after audit, notifications, audit read, dashboard, security limits and `/metrics`, and the frontend shell and screens (14 Vitest tests plus the production build).
+Integrated areas and their evidence: auth/tenant/RBAC and isolation (backend integration + isolation suites), organisation and employees (integration tests), workflow configuration and ordered approval (integration tests incl. single-decision guard), leave ledger debit/reversal, change requests with before/after audit, notifications, audit read and the hash chain, dashboard, security limits and `/metrics`, role lifecycle with system-role immutability, HTTP tenant isolation, and the frontend shell and screens (14 Vitest tests plus the production build).
 
 ## 3. Journeys for QE
 
@@ -129,8 +129,10 @@ Integrated areas and their evidence: auth/tenant/RBAC and isolation (backend int
 | J3 | Employee change request applied through approval | Pass (local, container and CI e2e) |
 | J4 | Leave approved with exactly one balance debit | Pass (local, container and CI e2e) |
 | J5 | Auditor reconstructs an approval chain | Pass (local, container and CI e2e) |
+| J6 | Administrator creates, edits and deletes a role | Pass (local, container and CI e2e) |
+| J7 | System roles stay read-only | Pass (local, container and CI e2e) |
 
-The Playwright journey job against the compose stack is the remaining automation; until it exists, these are executed by hand and recorded in the release plan evidence table.
+The Playwright journey job runs against the compose stack in CI; J1 – J7 and the accessibility sweep are automated.
 
 ## 4. Known limits and exclusions
 
@@ -138,7 +140,8 @@ The Playwright journey job against the compose stack is the remaining automation
 - Demonstration release: no production environment, no HA, no 24/7 support.
 - No WCAG conformance claim; axe-core runs on login and every main screen, and a manual keyboard pass is recorded.
 - No rollback rehearsal; the environment is recreated.
-- Role creation and deletion stay API-only; the matrix editor covers permissions of existing non-system roles.
+- Tenant isolation is proven over HTTP for the listed cases; the full endpoint × role matrix (TS-040) remains open.
+- Role creation, rename, activate/deactivate and delete are covered in the UI; permissions editing and role lifecycle both refuse system roles.
 - AC-023 leave-type administration is implemented; the demo does not depend on it.
 
 ## 5. Entry criteria for QE

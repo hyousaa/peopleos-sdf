@@ -127,3 +127,23 @@ From a clean state, following the [Baseline Setup Record](05-baseline-setup-reco
 | Export checksum | Pass | Exported CSV sha256 equals `X-Content-SHA256` (34 audit rows at the time of the smoke) |
 | Frontend and journeys | Pass | CI run [50451085406](https://github.com/hyousaa/peopleos-fe/actions/runs/50451085406): typecheck, lint, unit tests, build, image, and nine Playwright tests (five journeys, login, request list, notification, axe sweep) |
 | Container demo | Pass | Fresh runtime-image stack, seed and login |
+
+
+---
+
+## R1.2 addendum (2026-12-19)
+
+| Field | Value |
+|---|---|
+| Scope | Role lifecycle and system-role immutability (DEC-059), HTTP tenant isolation proof (DEC-060), pre-chain audit visibility, perf baseline target (DEC-061) |
+| Revisions | `1a39af9` in `peopleos-be`; `a7e9901` in `peopleos-fe`; DPP `4e7cf1f` |
+| Tag | `v1.2.0` |
+
+| Check | Result | Evidence |
+|---|---|---|
+| Backend CI | Pass | Run [50453218037](https://github.com/hyousaa/peopleos-be/actions/runs/50453218037): unit, integration (role lifecycle, tenant isolation HTTP, chain), isolation, lint, vuln, gitleaks |
+| Frontend CI | Pass | Run [50453223452](https://github.com/hyousaa/peopleos-fe/actions/runs/50453223452): typecheck, lint, unit, build, image, 11 Playwright tests |
+| Role lifecycle | Pass | Fresh stack: create role, toggle a permission, reload and confirm persistence, delete; system role has no edit controls |
+| Tenant isolation | Pass | Two tenants with the same email: 409 ambiguous, 401 wrong slug, 404 cross-tenant employee, forged tenant query ignored, audit scoped |
+| Pre-chain visibility | Pass | `verify` on the demo: `checked 39, unchained 0`; after one raw insert `unchained 1`; after cleanup `0` |
+| Performance baseline | Pass | `make perf`: 3000 requests at 50 rps for 60 s, 0 errors, p95 1 ms on the demo host |
