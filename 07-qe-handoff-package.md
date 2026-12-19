@@ -136,9 +136,9 @@ The Playwright journey job against the compose stack is the remaining automation
 
 - Solo build: no independent reviewer (RISK-07).
 - Demonstration release: no production environment, no HA, no 24/7 support.
-- No WCAG conformance claim; axe-core and a keyboard pass are planned with the journey job.
+- No WCAG conformance claim; axe-core runs on login and every main screen, and a manual keyboard pass is recorded.
 - No rollback rehearsal; the environment is recreated.
-- Roles & Permissions remains a placeholder screen; role administration is exercised through the API only.
+- Role creation and deletion stay API-only; the matrix editor covers permissions of existing non-system roles.
 - AC-023 leave-type administration is implemented; the demo does not depend on it.
 
 ## 5. Entry criteria for QE

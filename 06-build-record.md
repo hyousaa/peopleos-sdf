@@ -108,3 +108,22 @@ From a clean state, following the [Baseline Setup Record](05-baseline-setup-reco
 - [x] The source revisions are exact and both main lines were green at them.
 - [ ] Someone other than the builder reproduced the build. (Solo project; the open compose run is recorded above.)
 - [x] Results of every available check are recorded.
+
+
+---
+
+## R1.1 addendum (2026-12-19)
+
+| Field | Value |
+|---|---|
+| Scope | Audit hash chain and export (DEC-055), role matrix editor (DEC-056), request list and accessibility sweep (DEC-057), demo burst override (DEC-058) |
+| Revisions | `978b6cd` in `peopleos-be`; `99d459c` in `peopleos-fe`; DPP `d3a7d3a` |
+| Tag | `v1.1.0` |
+
+| Check | Result | Evidence |
+|---|---|---|
+| Backend tests | Pass | CI run [50451205134](https://github.com/hyousaa/peopleos-be/actions/runs/50451205134): unit, integration (chain, tamper, export), isolation, lint, vuln, gitleaks |
+| Chain verification | Pass | `GET /audit-logs/verify` on a fresh demo stack: `checked 2, ok true` |
+| Export checksum | Pass | Exported CSV sha256 equals `X-Content-SHA256` (34 audit rows at the time of the smoke) |
+| Frontend and journeys | Pass | CI run [50451085406](https://github.com/hyousaa/peopleos-fe/actions/runs/50451085406): typecheck, lint, unit tests, build, image, and nine Playwright tests (five journeys, login, request list, notification, axe sweep) |
+| Container demo | Pass | Fresh runtime-image stack, seed and login |
