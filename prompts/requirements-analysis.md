@@ -18,7 +18,7 @@ Determine whether the requested release scope can enter engineering, identify mi
 
 ## Required context
 
-- Repository root [`AGENTS.md`](../AGENTS.md)
+- Local agent navigation: `AGENTS.md` (kept outside version control)
 - [DPP Integration Guide](https://github.com/RakhaYandra/sdf/blob/dc904a6/docs/04-dpp-integration.md)
 - [Intake Checklist](../intake.md)
 - [Engineering Intake Manifest](../01-engineering-intake-manifest.md)

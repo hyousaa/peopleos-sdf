@@ -18,7 +18,7 @@ Break the scope into small, traceable work items (`WI-`), map every in-scope Mus
 
 ## Required context
 
-- Repository root [`AGENTS.md`](../AGENTS.md)
+- Local agent navigation: `AGENTS.md` (kept outside version control)
 - [Workflow Specification](https://github.com/RakhaYandra/sdf/blob/dc904a6/docs/02-workflow.md)
 - [DPP Integration Guide](https://github.com/RakhaYandra/sdf/blob/dc904a6/docs/04-dpp-integration.md)
 - [Implementation Plan template](../03-implementation-plan.md)

@@ -31,7 +31,7 @@ Engineering builds from an immutable DPP reference:
 | 6 | [Build Record](06-build-record.md) | Build | BLD-001 (Foundation) and BLD-002 (R1 demonstration build), with the recorded checks, journeys, performance and restore rehearsal |
 | 7 | [QE Handoff Package](07-qe-handoff-package.md) | Handoff | R1 handoff: build under test, integrated areas, the five journeys and the known limits |
 
-`coding-conventions.md`, `git-workflow.md`, `review-standard.md`, `configuration-management.md`, `engineering-security.md`, `engineering-documentation.md` and the checklists are the SDF standards adopted as-is by the [Baseline Setup Record](05-baseline-setup-record.md). `AGENTS.md`, `prompts/` and `skills/` carry the AI navigation layer adopted from SDF `dc904a6`.
+`coding-conventions.md`, `git-workflow.md`, `review-standard.md`, `configuration-management.md`, `engineering-security.md`, `engineering-documentation.md` and the checklists are the SDF standards adopted as-is by the [Baseline Setup Record](05-baseline-setup-record.md). `prompts/` and `skills/` carry the engineering procedures adopted from SDF `dc904a6`. `AGENTS.md` navigation is local-only and not versioned in any PeopleOS repository.
 
 ## Follow one thread (illustrative)
 
@@ -59,7 +59,7 @@ python3 scripts/sdf-check --project ../peopleOS/peopleos-sdf --dpp ../peopleOS/p
 python3 scripts/check-ai-docs
 ```
 
-Expected: `sdf-check: project mode, 7 identifier documents and 37 documents link-checked` then `0 error(s), 0 warning(s)`, and `check-ai-docs: 3 AGENTS.md, 8 prompts, 4 skills, 0 error(s)`. Verified from a clean clone on 2026-12-19.
+Expected: `sdf-check: project mode, 7 identifier documents and 37 documents link-checked` then `0 error(s), 0 warning(s)`, and `check-ai-docs: 3 AGENTS.md, 8 prompts, 4 skills, 0 error(s)` when the local `AGENTS.md` navigation files are present. Those files are not versioned, so run the check in a working copy that has them. Verified on 2026-12-19.
 
 Project mode checks that every `WI-`/`EQ-`/`BLD-` is defined once and referenced consistently, every Feature work item cites a DPP story, every in-scope Must acceptance criterion has a work item, and every cited DPP identifier exists in the pinned DPP.
 

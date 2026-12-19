@@ -18,7 +18,7 @@ Decide whether the change is correct, complete, safe and ready to merge, with bl
 
 ## Required context
 
-- Repository root [`AGENTS.md`](../AGENTS.md)
+- Local agent navigation: `AGENTS.md` (kept outside version control)
 - [Review Standard](../review-standard.md)
 - [Coding Conventions](../coding-conventions.md)
 - [Engineering Security Practices](../engineering-security.md)

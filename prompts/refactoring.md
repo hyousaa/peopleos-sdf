@@ -18,7 +18,7 @@ Make a focused, behaviour-preserving refactor that improves clarity or maintaina
 
 ## Required context
 
-- Repository root [`AGENTS.md`](../AGENTS.md)
+- Local agent navigation: `AGENTS.md` (kept outside version control)
 - [Coding Conventions](../coding-conventions.md)
 - [Configuration Management standard](../configuration-management.md)
 - [Review Standard](../review-standard.md)

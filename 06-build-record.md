@@ -166,3 +166,13 @@ From a clean state, following the [Baseline Setup Record](05-baseline-setup-reco
 | SDF project check | Pass | `sdf-check --project`: 7 identifier documents, 37 documents link-checked, 0 errors, 0 warnings |
 | AI documentation check | Pass | `check-ai-docs`: 3 AGENTS.md, 8 prompts, 4 skills, 0 errors |
 | Prototype browser check | Pass | No page errors or external requests; keyboard activation of the approval action; 480 px viewport shows no horizontal overflow |
+
+---
+
+## Navigation-local addendum (2026-12-19)
+
+| Field | Value |
+|---|---|
+| Scope | Keep every `AGENTS.md` navigation file local and ignored in DPP, SDF, backend and frontend (DEC-066); move the DPP pin from `4c4e0cd` to `12278b6`; no requirement, API or data-model change |
+| Revisions | DPP `12278b6`; SDF documents only. The code repositories lose tracked navigation files without a runtime change |
+| Checks | Pass in the working copy where the local navigation files remain: `sdf-check --project` (0 errors, 0 warnings), `check-ai-docs` (0 errors), DPP `check-links`, `validate-metadata` and `check-agents` (0 errors each) |

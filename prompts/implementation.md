@@ -18,7 +18,7 @@ Implement the cited DPP items for one `WI-` with the smallest correct change, de
 
 ## Required context
 
-- Repository root [`AGENTS.md`](../AGENTS.md)
+- Local agent navigation: `AGENTS.md` (kept outside version control)
 - [Implement Work Item skill](../skills/implement-work-item/SKILL.md)
 - [Workflow Specification](https://github.com/RakhaYandra/sdf/blob/dc904a6/docs/02-workflow.md)
 - [Coding Conventions](../coding-conventions.md)

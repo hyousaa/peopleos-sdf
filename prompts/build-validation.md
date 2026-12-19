@@ -18,7 +18,7 @@ Build the agreed integrated scope from a clean state, record reproducibility fac
 
 ## Required context
 
-- Repository root [`AGENTS.md`](../AGENTS.md)
+- Local agent navigation: `AGENTS.md` (kept outside version control)
 - [Build and Handoff skill](../skills/build-and-handoff/SKILL.md)
 - [DPP Integration Guide: QE handoff criteria](https://github.com/RakhaYandra/sdf/blob/dc904a6/docs/04-dpp-integration.md)
 - [Build Record template](../06-build-record.md)

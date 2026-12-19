@@ -18,7 +18,7 @@ Integrate approved changes safely, verify the combined result, and keep the main
 
 ## Required context
 
-- Repository root [`AGENTS.md`](../AGENTS.md)
+- Local agent navigation: `AGENTS.md` (kept outside version control)
 - [Review and Integrate skill](../skills/review-and-integrate/SKILL.md)
 - [Workflow Specification](https://github.com/RakhaYandra/sdf/blob/dc904a6/docs/02-workflow.md)
 - [Git Workflow standard](../git-workflow.md)

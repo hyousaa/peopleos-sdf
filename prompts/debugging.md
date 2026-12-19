@@ -18,7 +18,7 @@ Reproduce the defect, identify its root cause, apply the smallest correct fix, a
 
 ## Required context
 
-- Repository root [`AGENTS.md`](../AGENTS.md)
+- Local agent navigation: `AGENTS.md` (kept outside version control)
 - [Workflow Specification](https://github.com/RakhaYandra/sdf/blob/dc904a6/docs/02-workflow.md)
 - [Coding Conventions](../coding-conventions.md)
 - [Engineering Security Practices](../engineering-security.md)
