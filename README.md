@@ -14,8 +14,8 @@ Engineering builds from an immutable DPP reference:
 | | |
 |---|---|
 | DPP repository | [hyousaa/peopleos-dpp](https://github.com/hyousaa/peopleos-dpp) |
-| Pinned commit | `4e7cf1f5d17f1db17abe7a3696d66f96b5a79e04` |
-| Release | R1 (MVP) — FR-001 – FR-008, NFR-001 – NFR-012 |
+| Pinned commit | `58b9c957c822d4de9ac1b08673bfda260ffbd67e` |
+| Release | R1 (MVP) — FR-001 – FR-008, NFR-001 – NFR-012, plus R1.1 hardening with no new scope |
 | Deferred | SSO/SAML, SCIM by DEC-010; payroll/attendance/recruitment by DEC-007 |
 
 ## Documents

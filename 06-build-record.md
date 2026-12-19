@@ -177,3 +177,16 @@ From a clean state, following the [Baseline Setup Record](05-baseline-setup-reco
 | Revisions | DPP `8e3f907`; SDF documents only. The code repositories lose tracked navigation files without a runtime change |
 | Local coverage | Every working folder in each repository has a short local `AGENTS.md`; generated and tooling folders are excluded. Remote trees contain none |
 | Checks | Pass in the working copy where the local navigation files remain: `sdf-check --project` (45 documents link-checked, 0 errors, 0 warnings), `check-ai-docs` (11 AGENTS.md, 0 errors), DPP `check-links` and `validate-metadata` (0 errors, 0 warnings each) |
+
+---
+
+## R1.1 hardening addendum (2026-12-19)
+
+| Field | Value |
+|---|---|
+| Scope | WI-020 restricted runtime audit role, WI-021 TS-040 role matrix, WI-022 SQL out of usecases; DPP pin `58b9c95` with ADR-0007 and DEC-067 |
+| Backend revisions | `f762990`, `47a4c65`, `8c36242` in `peopleos-be`; frontend unchanged |
+| Checks | `make check` green locally; CI run `50485903125` green at `8c36242`. The check job covers build, unit, integration, isolation, lint, `govulncheck` and gitleaks |
+| Runtime proof | Demo compose with the API on `peopleos_app`; `/readyz` 200, seeded admin login 200 and one audit row inserted. A direct `UPDATE` on `audit_logs` is denied to the runtime role |
+| Boundary proof | No `SELECT`, `INSERT`, `UPDATE` or `DELETE` in `internal/modules/*/usecase` or `port`. The TS-040 suite covers every route with a declared permission, plus dashboard and notifications, across five role profiles |
+| Release tag | Not cut in this change; existing repository tags are already above the R1 baseline |

@@ -18,7 +18,7 @@ sdf_version: 0.3.0
 
 ## 1. Work items
 
-> **Status column:** real progress. Every item starts `planned` and moves to `in-progress`, `in-review` and `integrated` as its change is merged. All nineteen R1 work items are integrated ([Readiness Review](02-engineering-readiness-review.md) §4, DEC-023); WI-020 to WI-022 are R1.1 hardening items and start `planned`.
+> **Status column:** real progress. Every item starts `planned` and moves to `in-progress`, `in-review` and `integrated` as its change is merged. All nineteen R1 work items are integrated ([Readiness Review](02-engineering-readiness-review.md) §4, DEC-023), as are the three R1.1 hardening items WI-020 to WI-022.
 
 > **Repository layout (ADR-0006):** WI-001 covers creating `peopleos-be` (renamed from `peopleos`) and the empty `peopleos-fe` repository; the Foundation code lives only in `peopleos-be`. WI-017 is the first work item that writes code in `peopleos-fe`.
 
@@ -67,9 +67,9 @@ sdf_version: 0.3.0
 | WI-017 | Frontend shell and the three approval-critical screens | Feature | FR-004, FR-005, US-012, US-016, US-019, UF-02, UF-03, UF-04, S-05, S-06, S-07, AC-012.1, AC-016.1, AC-019.1, NFR-011, NFR-012 | WI-008, WI-010 | integrated |
 | WI-018 | Employee change requests through the workflow engine | Feature | FR-004, US-012, AC-012.1, AC-012.2, AC-012.3, AC-012.4, BR-010, BR-011, API-007 | WI-008 | integrated |
 | WI-019 | Leave type administration (Should) | Feature | FR-005, US-023, AC-023.1, AC-023.2 | WI-010 | integrated |
-| WI-020 | Restricted runtime database role for append-only audit | Security | ADR-0005, DEC-067, NFR-010, SR-007, AC-025.1 | WI-012 | planned |
-| WI-021 | Complete TS-040 authorisation matrix suite | Quality | TS-040, NFR-002, NFR-003, SR-001, SR-002, BR-004, MET-03 | WI-014 | planned |
-| WI-022 | Move persistence SQL out of usecases into adapters | Enabling | ADR-0006, ADR-0007 | WI-004 | planned |
+| WI-020 | Restricted runtime database role for append-only audit | Security | ADR-0005, DEC-067, NFR-010, SR-007, AC-025.1 | WI-012 | integrated |
+| WI-021 | Complete TS-040 authorisation matrix suite | Quality | TS-040, NFR-002, NFR-003, SR-001, SR-002, BR-004, MET-03 | WI-014 | integrated |
+| WI-022 | Move persistence SQL out of usecases into adapters | Enabling | ADR-0006, ADR-0007 | WI-004 | integrated |
 
 > WI-020 to WI-022 close recorded review gaps and add no new product requirement or acceptance criterion. WI-022 is Enabling because ADR-0007 defines the boundary without changing behaviour.
 >

@@ -151,6 +151,18 @@ The Playwright journey job runs against the compose stack in CI; J1 – J7 and t
 - `/metrics` returns counters.
 - The five journeys from §3 are understood; J1 has an automated fallback.
 
+## 6. R1.1 hardening addendum
+
+The build under test for the hardening pass is backend `8c36242` with frontend unchanged. Section 1 still describes the R1 demonstration build. This addendum records the delta only.
+
+| Area | Change |
+|---|---|
+| Runtime audit role | The API connects as `peopleos_app`; `UPDATE` and `DELETE` on `audit_logs` are denied by the database (ADR-0005, DEC-067) |
+| TS-040 | The full route by role matrix is automated across five profiles. The earlier open limit is closed |
+| Persistence boundary | SQL now lives in repository adapters only (ADR-0007). API behaviour is unchanged |
+| Verification | `make check` and CI run `50485903125` green; demo stack returns `/readyz` 200 and a seeded admin login 200 |
+| Still open | Solo review, no production environment, no WCAG conformance claim, no rollback rehearsal and no full endpoint-by-scope matrix beyond the recorded negative cases |
+
 ## Completion Criteria
 
 - [x] Build, revisions and environment are recorded.
