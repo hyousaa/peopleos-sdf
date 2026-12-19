@@ -59,7 +59,7 @@ python3 scripts/sdf-check --project ../peopleOS/peopleos-sdf --dpp ../peopleOS/p
 python3 scripts/check-ai-docs
 ```
 
-Expected: `sdf-check: project mode, 7 identifier documents and 37 documents link-checked` then `0 error(s), 0 warning(s)`, and `check-ai-docs: 3 AGENTS.md, 8 prompts, 4 skills, 0 error(s)` when the local `AGENTS.md` navigation files are present. Those files are not versioned, so run the check in a working copy that has them. Verified on 2026-12-19.
+Expected: `sdf-check: project mode, 7 identifier documents and 45 documents link-checked` then `0 error(s), 0 warning(s)`, and `check-ai-docs: 11 AGENTS.md, 8 prompts, 4 skills, 0 error(s)` in a working copy with the local `AGENTS.md` navigation files. Every working folder carries a short local navigation file, excluded from git. The count changes when folders are added or removed. Verified on 2026-12-19.
 
 Project mode checks that every `WI-`/`EQ-`/`BLD-` is defined once and referenced consistently, every Feature work item cites a DPP story, every in-scope Must acceptance criterion has a work item, and every cited DPP identifier exists in the pinned DPP.
 

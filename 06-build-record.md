@@ -174,5 +174,6 @@ From a clean state, following the [Baseline Setup Record](05-baseline-setup-reco
 | Field | Value |
 |---|---|
 | Scope | Keep every `AGENTS.md` navigation file local and ignored in DPP, SDF, backend and frontend (DEC-066); move the DPP pin from `4c4e0cd` to `12278b6`; no requirement, API or data-model change |
-| Revisions | DPP `12278b6`; SDF documents only. The code repositories lose tracked navigation files without a runtime change |
-| Checks | Pass in the working copy where the local navigation files remain: `sdf-check --project` (0 errors, 0 warnings), `check-ai-docs` (0 errors), DPP `check-links`, `validate-metadata` and `check-agents` (0 errors each) |
+| Revisions | DPP `8e3f907`; SDF documents only. The code repositories lose tracked navigation files without a runtime change |
+| Local coverage | Every working folder in each repository has a short local `AGENTS.md`; generated and tooling folders are excluded. Remote trees contain none |
+| Checks | Pass in the working copy where the local navigation files remain: `sdf-check --project` (45 documents link-checked, 0 errors, 0 warnings), `check-ai-docs` (11 AGENTS.md, 0 errors), DPP `check-links` and `validate-metadata` (0 errors, 0 warnings each) |
