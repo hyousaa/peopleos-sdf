@@ -204,9 +204,11 @@ From a clean state, following the [Baseline Setup Record](05-baseline-setup-reco
 
 | Check | Result | Evidence |
 |---|---|---|
+| Backend CI | Pass | Run [50628557171](https://github.com/hyousaa/peopleos-be/actions/runs/50628557171): unit, integration, isolation, lint, vulnerability and secrets |
 | Backend contract tests | Pass | Empty list payloads decode as arrays; a role without grants returns `[]`; catalogue decodes with lower-case keys; verify exposes `unchained` |
 | Backend suite | Pass | Unit, integration, isolation and lint with 0 issues |
 | Frontend unit tests | Pass | 16 Vitest tests, including the error-boundary fallback and null permission mapping |
+| Frontend CI | Pass | Run [50628563592](https://github.com/hyousaa/peopleos-fe/actions/runs/50628563592): typecheck, lint, unit tests, build, image and Playwright |
 | Frontend build and lint | Pass | `tsc --noEmit`, ESLint and the production build |
 | Journey repeatability | Pass | Fresh stack; the full Playwright suite passed twice consecutively without a database reset (11 passed, 1 screenshot spec skipped each run) |
 | Journey cleanup | Pass | The role and leave created by a journey are removed in `afterEach`; J4 cancels its approved leave |
