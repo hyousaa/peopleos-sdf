@@ -4,7 +4,7 @@ title: Engineering Intake Manifest — PeopleOS R1
 type: project-document
 framework_type: template
 status: draft
-version: 1.20.0
+version: 1.21.0
 owner: engineering-lead
 profiles: [solo, team]
 dpp_inputs: [prd, planning-readiness-review]

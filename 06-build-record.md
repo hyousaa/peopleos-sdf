@@ -190,3 +190,23 @@ From a clean state, following the [Baseline Setup Record](05-baseline-setup-reco
 | Runtime proof | Demo compose with the API on `peopleos_app`; `/readyz` 200, seeded admin login 200 and one audit row inserted. A direct `UPDATE` on `audit_logs` is denied to the runtime role |
 | Boundary proof | No `SELECT`, `INSERT`, `UPDATE` or `DELETE` in `internal/modules/*/usecase` or `port`. The TS-040 suite covers every route with a declared permission, plus dashboard and notifications, across five role profiles |
 | Release tag | Not cut in this change; existing repository tags are already above the R1 baseline |
+
+
+---
+
+## WI-023 addendum (2026-12-19)
+
+| Field | Value |
+|---|---|
+| Scope | JSON contract tests, route-level error boundary, journey cleanup (DEC-069 – DEC-071) |
+| Revisions | `1e374f6` in `peopleos-be`; `98eb21b` in `peopleos-fe`; DPP `cc4fa33` |
+| Tag | `v1.2.1` (code) |
+
+| Check | Result | Evidence |
+|---|---|---|
+| Backend contract tests | Pass | Empty list payloads decode as arrays; a role without grants returns `[]`; catalogue decodes with lower-case keys; verify exposes `unchained` |
+| Backend suite | Pass | Unit, integration, isolation and lint with 0 issues |
+| Frontend unit tests | Pass | 16 Vitest tests, including the error-boundary fallback and null permission mapping |
+| Frontend build and lint | Pass | `tsc --noEmit`, ESLint and the production build |
+| Journey repeatability | Pass | Fresh stack; the full Playwright suite passed twice consecutively without a database reset (11 passed, 1 screenshot spec skipped each run) |
+| Journey cleanup | Pass | The role and leave created by a journey are removed in `afterEach`; J4 cancels its approved leave |
